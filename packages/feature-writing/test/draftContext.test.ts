@@ -1,5 +1,5 @@
-import type { EvidenceCell, JobContext, Passage, Run } from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
+import type { EvidenceCell, JobContext, Passage, Run } from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { describe, expect, it } from 'vitest'
 import { shortCite } from '../src/cite'
 import { draftContext } from '../src/jobs/draftContext'

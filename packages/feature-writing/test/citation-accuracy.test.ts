@@ -6,9 +6,9 @@ import {
   type Paper,
   type Passage,
   SectionIdSchema,
-} from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
-import { createFakeModel } from '@libre/core'
+} from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
+import { createFakeModel } from '@openresearcher/core'
 import { describe, expect, it } from 'vitest'
 import { runClaimChecker } from '../src/checks/claimChecker'
 import { checkPaper } from '../src/checks/doi'

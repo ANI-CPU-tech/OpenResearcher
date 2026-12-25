@@ -19,7 +19,7 @@ const tmpDirs: string[] = []
 const handles: ProjectHandle[] = []
 
 function tmp(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-core-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-core-'))
   tmpDirs.push(dir)
   return dir
 }

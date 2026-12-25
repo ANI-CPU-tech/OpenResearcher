@@ -7,7 +7,7 @@ import {
   RunIdSchema,
   type SectionId,
   SectionIdSchema,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { eq, sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { z } from 'zod'

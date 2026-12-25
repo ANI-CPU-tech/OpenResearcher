@@ -32,7 +32,7 @@ afterEach(async () => {
 })
 
 function tmp(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre python ü-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher python ü-'))
   tmpDirs.push(dir)
   return dir
 }

@@ -1,4 +1,4 @@
-import type { PlannerInput } from '@libre/contracts'
+import type { PlannerInput } from '@openresearcher/contracts'
 
 /** The planner's instructions. The JSON shape mirrors `PlannerOutputSchema` in contracts. */
 export function plannerPrompt(input: PlannerInput): string {

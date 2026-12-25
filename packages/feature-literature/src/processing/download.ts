@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import fsp from 'node:fs/promises'
 import path from 'node:path'
-import type { AppSettings, Paper, SecretId } from '@libre/contracts'
+import type { AppSettings, Paper, SecretId } from '@openresearcher/contracts'
 import { eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { lit_Papers } from '../db/schema'

@@ -1,4 +1,4 @@
-import type { PaperId, PassageId } from '@libre/contracts'
+import type { PaperId, PassageId } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { replacePassages } from '../src/db/passages'
 import { searchLibrary } from '../src/search/library'

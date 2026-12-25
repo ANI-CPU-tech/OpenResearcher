@@ -1,6 +1,11 @@
 import fsp from 'node:fs/promises'
 import path from 'node:path'
-import { type JobHandler, type PaperId, PaperIdSchema, type ProgressData } from '@libre/contracts'
+import {
+  type JobHandler,
+  type PaperId,
+  PaperIdSchema,
+  type ProgressData,
+} from '@openresearcher/contracts'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { getStoredPaper, listPapersToProcess, type StoredPaper } from '../db/papers'

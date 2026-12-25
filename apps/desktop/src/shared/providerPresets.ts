@@ -1,4 +1,4 @@
-import type { ProviderConfig } from '@libre/contracts'
+import type { ProviderConfig } from '@openresearcher/contracts'
 
 /**
  * Providers a researcher can add with one click. Groq, OpenRouter and Ollama speak OpenAI's API,

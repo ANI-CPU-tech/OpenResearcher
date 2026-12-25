@@ -7,8 +7,8 @@ import type {
   ResearchBrief,
   Run,
   RunId,
-} from '@libre/contracts'
-import { assembleContext } from '@libre/core'
+} from '@openresearcher/contracts'
+import { assembleContext } from '@openresearcher/core'
 import { shortCite } from '../cite'
 
 /**

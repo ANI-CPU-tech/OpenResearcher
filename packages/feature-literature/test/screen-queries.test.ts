@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import type { PassageId } from '@libre/contracts'
+import type { PassageId } from '@openresearcher/contracts'
 import { eq } from 'drizzle-orm'
 import { describe, expect, it } from 'vitest'
 import { savePapers, setPaperIncluded } from '../src/db/papers'

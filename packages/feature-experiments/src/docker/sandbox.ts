@@ -4,7 +4,7 @@ import type { ExecResult } from './exec'
 import { IMAGE_REF } from './image'
 
 /** Every container this area starts carries this label, so it can be found and removed. */
-export const LABEL = 'io.libreresearcher.experiments'
+export const LABEL = 'io.openresearcher.experiments'
 export const JOB_LABEL = `${LABEL}.job`
 
 export interface Mount {

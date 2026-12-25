@@ -1,5 +1,5 @@
-import type { ProviderConfig } from '@libre/contracts'
-import { Combobox, Select } from '@libre/ui'
+import type { ProviderConfig } from '@openresearcher/contracts'
+import { Combobox, Select } from '@openresearcher/ui'
 import { RefreshCw } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Slot } from '../../modelChoice'
@@ -19,7 +19,7 @@ export function useModelLists() {
     setLists((l) => ({ ...l, [providerId]: { status: 'loading' } }))
     let next: ModelList
     try {
-      const result = await window.libre.invoke('keys:models', providerId)
+      const result = await window.openresearcher.invoke('keys:models', providerId)
       next = result.ok
         ? { status: 'ok', models: result.models }
         : { status: 'error', error: result.error }

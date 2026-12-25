@@ -1,5 +1,5 @@
-import type { Gap } from '@libre/contracts'
-import { Alert, Button, Icon, invoke, StatTile, useFeatureCall, useJobs } from '@libre/ui'
+import type { Gap } from '@openresearcher/contracts'
+import { Alert, Button, Icon, invoke, StatTile, useFeatureCall, useJobs } from '@openresearcher/ui'
 import { useState } from 'react'
 import { lastFailed } from './lastFailed'
 import { WritingTabs } from './WritingTabs'

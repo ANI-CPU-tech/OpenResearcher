@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import type { JobHandler } from '@libre/contracts'
-import { runProgram } from '@libre/core'
+import type { JobHandler } from '@openresearcher/contracts'
+import { runProgram } from '@openresearcher/core'
 import { z } from 'zod'
 import {
   citedPapers,

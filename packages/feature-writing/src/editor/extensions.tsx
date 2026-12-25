@@ -5,8 +5,8 @@ import {
   type Paper,
   type Passage,
   type Run,
-} from '@libre/contracts'
-import { Button } from '@libre/ui'
+} from '@openresearcher/contracts'
+import { Button } from '@openresearcher/ui'
 import {
   type JSONContent,
   Mark,

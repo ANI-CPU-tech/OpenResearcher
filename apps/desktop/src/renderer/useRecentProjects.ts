@@ -1,4 +1,4 @@
-import type { RecentProject } from '@libre/contracts'
+import type { RecentProject } from '@openresearcher/contracts'
 import { useCallback, useEffect, useState } from 'react'
 
 /**
@@ -13,7 +13,7 @@ export function useRecentProjects(enabled = true): {
   const [recent, setRecent] = useState<RecentProject[]>([])
   const reload = useCallback(
     () =>
-      window.libre.invoke('project:recent').then(
+      window.openresearcher.invoke('project:recent').then(
         (list) => setRecent(list),
         () => setRecent([]),
       ),

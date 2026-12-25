@@ -1,5 +1,5 @@
 {
-  "name": "@libre/feature-literature",
+  "name": "@openresearcher/feature-literature",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,9 +14,9 @@
   },
   "dependencies": {
     "@huggingface/transformers": "catalog:",
-    "@libre/contracts": "workspace:*",
-    "@libre/core": "workspace:*",
-    "@libre/ui": "workspace:*",
+    "@openresearcher/contracts": "workspace:*",
+    "@openresearcher/core": "workspace:*",
+    "@openresearcher/ui": "workspace:*",
     "ai": "catalog:",
     "drizzle-orm": "catalog:",
     "pdfjs-dist": "^6.5.438",

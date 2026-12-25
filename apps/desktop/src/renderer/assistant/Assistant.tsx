@@ -1,4 +1,4 @@
-import { appRoutes, type Job, type PassageId } from '@libre/contracts'
+import { appRoutes, type Job, type PassageId } from '@openresearcher/contracts'
 import {
   AgentTask,
   AssistantMessage,
@@ -17,7 +17,7 @@ import {
   ThinkingTrace,
   UserMessage,
   useFeatureCall,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { FolderOpen, PlugZap, Sparkles } from 'lucide-react'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { ErrorNote } from '../ErrorNote'
@@ -173,15 +173,15 @@ function NoProject({ setup, onChanged }: AssistantProps) {
 
   const openRecent = (dir: string) =>
     run(async () => {
-      await window.libre.invoke('project:open', { dir })
+      await window.openresearcher.invoke('project:open', { dir })
       await onChanged()
     })
 
   const openFolder = () =>
     run(async () => {
-      const dir = await window.libre.invoke('project:pickDir')
+      const dir = await window.openresearcher.invoke('project:pickDir')
       if (dir === null) return
-      await window.libre.invoke('project:open', { dir })
+      await window.openresearcher.invoke('project:open', { dir })
       await onChanged()
     })
 
@@ -428,7 +428,7 @@ function ProjectAssistant({ workspace, setup, onChanged, open }: AssistantProps)
         say(req)
         return
       }
-      await window.libre.invoke('jobs:enqueue', req)
+      await window.openresearcher.invoke('jobs:enqueue', req)
     })
 
   // A command picked in the Ctrl/Cmd+K search runs here, as if it was typed.
@@ -481,7 +481,7 @@ function ProjectAssistant({ workspace, setup, onChanged, open }: AssistantProps)
     setAttached([])
     setNotes((n) => [...n, note('researcher', question)])
     void run(() =>
-      window.libre.invoke('jobs:enqueue', {
+      window.openresearcher.invoke('jobs:enqueue', {
         module: 'literature',
         type: 'literature.chat',
         input: { question },
@@ -548,7 +548,7 @@ function ProjectAssistant({ workspace, setup, onChanged, open }: AssistantProps)
             <Button
               size="xs"
               variant="ghost-muted"
-              onClick={() => run(() => window.libre.invoke('jobs:cancel', job.id))}
+              onClick={() => run(() => window.openresearcher.invoke('jobs:cancel', job.id))}
             >
               Stop
             </Button>
@@ -558,7 +558,7 @@ function ProjectAssistant({ workspace, setup, onChanged, open }: AssistantProps)
               variant="outline"
               onClick={() =>
                 run(() =>
-                  window.libre.invoke('jobs:enqueue', {
+                  window.openresearcher.invoke('jobs:enqueue', {
                     module: job.module,
                     type: job.type,
                     input: job.input,

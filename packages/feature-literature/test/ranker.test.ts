@@ -1,4 +1,4 @@
-import type { Paper } from '@libre/contracts'
+import type { Paper } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { rankPapers } from '../src/search/ranker'
 

@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import fsp from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import type { JobContext, JobHandler } from '@libre/contracts'
-import { baseEnv } from '@libre/core'
+import type { JobContext, JobHandler } from '@openresearcher/contracts'
+import { baseEnv } from '@openresearcher/core'
 import { createDocker } from '../docker/cli'
 import { exec } from '../docker/exec'
 import { dockerStatus } from '../docker/status'
@@ -84,7 +84,7 @@ async function download(ctx: JobContext, url: string, dest: string, doFetch: typ
 }
 
 async function installMac(ctx: JobContext, dmg: string, run: typeof exec) {
-  const mount = await fsp.mkdtemp(path.join(os.tmpdir(), 'libre-docker-'))
+  const mount = await fsp.mkdtemp(path.join(os.tmpdir(), 'openresearcher-docker-'))
   const attach = await run(
     '/usr/bin/hdiutil',
     ['attach', '-nobrowse', '-readonly', '-noautoopen', '-mountpoint', mount, dmg],

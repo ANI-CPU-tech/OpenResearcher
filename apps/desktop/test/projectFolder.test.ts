@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { coreProject, openProject } from '@libre/core'
+import { coreProject, openProject } from '@openresearcher/core'
 import { afterEach, describe, expect, it } from 'vitest'
 import { checkProjectFolder, projectDirFor } from '../src/shared/projectFolder'
 
@@ -24,7 +24,7 @@ afterEach(() => {
 })
 const row = { id: 'prj', name: 'n', topic: '', venue: '', yearFrom: 1, yearTo: 2, createdAt: 3 }
 function folder(content: 'nothing' | 'unfinished' | 'project'): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre folder ü-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher folder ü-'))
   tmpDirs.push(dir)
   if (content === 'nothing') return dir
   const handle = openProject(dir, [])

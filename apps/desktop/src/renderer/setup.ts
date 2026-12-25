@@ -7,7 +7,7 @@ import {
   type RecentProject,
   type Settings,
   sharedJob,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { familyOf } from './providers'
 
 /** What the first run has done so far. Setup is finished when both are true. */
@@ -40,10 +40,10 @@ export function setupStatus(state: {
 /** Asks main for everything `setupStatus` needs. */
 export async function loadSetupStatus(): Promise<SetupStatus> {
   const [settings, keys, recent, current] = await Promise.all([
-    window.libre.invoke('settings:get'),
-    window.libre.invoke('keys:status'),
-    window.libre.invoke('project:recent'),
-    window.libre.invoke('project:current'),
+    window.openresearcher.invoke('settings:get'),
+    window.openresearcher.invoke('keys:status'),
+    window.openresearcher.invoke('project:recent'),
+    window.openresearcher.invoke('project:current'),
   ])
   return setupStatus({ settings, keys, recent, current })
 }
@@ -154,9 +154,9 @@ export const planNotStarted = (error: string) =>
 export async function createProject(
   req: ProjectCreateRequest,
 ): Promise<{ project: Project; plan: PlanStart }> {
-  const project = await window.libre.invoke('project:create', req)
+  const project = await window.openresearcher.invoke('project:create', req)
   try {
-    await window.libre.invoke(
+    await window.openresearcher.invoke(
       'jobs:enqueue',
       sharedJob('literature.plan', {
         topic: project.topic,

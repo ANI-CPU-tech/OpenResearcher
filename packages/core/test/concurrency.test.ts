@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import type { FeatureModule, JobHandler, JobId } from '@libre/contracts'
-import { createFakePorts } from '@libre/contracts/testing'
+import type { FeatureModule, JobHandler, JobId } from '@openresearcher/contracts'
+import { createFakePorts } from '@openresearcher/contracts/testing'
 import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { createJobRunner, type JobRunner, openProject, type ProjectHandle } from '../src/index'
@@ -100,7 +100,7 @@ function setup(
   jobs: JobHandler<any>[],
   concurrency: () => number,
 ) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-concurrency-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-concurrency-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [])
   handles.push(project)

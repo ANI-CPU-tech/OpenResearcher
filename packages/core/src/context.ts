@@ -1,4 +1,4 @@
-import type { Passage, ResearchBrief } from '@libre/contracts'
+import type { Passage, ResearchBrief } from '@openresearcher/contracts'
 
 function formatBrief(brief: ResearchBrief): string {
   const lines = [brief.summary]

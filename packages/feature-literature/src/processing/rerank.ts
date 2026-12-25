@@ -1,6 +1,6 @@
 import path from 'node:path'
-import type { PassageId } from '@libre/contracts'
-import { localModelThread } from '@libre/core'
+import type { PassageId } from '@openresearcher/contracts'
+import { localModelThread } from '@openresearcher/core'
 import { transformersUrl } from './embed'
 
 export interface RerankCandidate {

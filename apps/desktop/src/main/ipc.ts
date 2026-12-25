@@ -12,8 +12,8 @@ import {
   type ProviderConfig,
   SECRET_VAULT_PREFIX,
   SecretIdSchema,
-} from '@libre/contracts'
-import type { KeyVault } from '@libre/core'
+} from '@openresearcher/contracts'
+import type { KeyVault } from '@openresearcher/core'
 import type { IpcReply } from '../shared/api'
 import type { WorkerArg, WorkerChannel, WorkerResult } from '../shared/protocol'
 import type { SettingsStore } from './settings'

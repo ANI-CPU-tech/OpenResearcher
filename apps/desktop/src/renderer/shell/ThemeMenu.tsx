@@ -7,7 +7,7 @@ import {
   type ThemeChoice,
   Tooltip,
   useTheme,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { Check, Monitor, Moon, Sun } from 'lucide-react'
 
 const choices: { id: ThemeChoice; label: string; Icon: typeof Sun }[] = [

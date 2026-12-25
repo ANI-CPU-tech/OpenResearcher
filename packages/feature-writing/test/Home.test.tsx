@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { IpcEvents, LibreApi, SectionId } from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
+import type { IpcEvents, OpenResearcherApi, SectionId } from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -155,8 +155,8 @@ function installFakeWritingApi(initialSections: FakeSectionRecord[] = []) {
     }
   })
 
-  window.libre = {
-    invoke: invoke as unknown as LibreApi['invoke'],
+  window.openresearcher = {
+    invoke: invoke as unknown as OpenResearcherApi['invoke'],
     on(channel, cb) {
       const set = listeners.get(channel) ?? new Set()
       listeners.set(channel, set)

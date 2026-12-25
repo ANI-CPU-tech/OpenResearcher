@@ -1,5 +1,5 @@
-import type { Paper, PaperId, Passage, PassageId, Ports } from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
+import type { Paper, PaperId, Passage, PassageId, Ports } from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { describe, expect, it } from 'vitest'
 import { citedPapers, type ManuscriptSectionData } from '../src/db/manuscript'
 

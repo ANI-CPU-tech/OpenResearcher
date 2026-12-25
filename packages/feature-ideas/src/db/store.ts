@@ -1,4 +1,4 @@
-import type { ArgumentMap, Gap, GapId } from '@libre/contracts'
+import type { ArgumentMap, Gap, GapId } from '@openresearcher/contracts'
 import { desc, eq, inArray } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { type GapReview, idea_Choice, idea_Debates, idea_Gaps } from './schema'

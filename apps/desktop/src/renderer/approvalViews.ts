@@ -1,4 +1,4 @@
-import type { Approval, ApprovalViewProps, FeatureUI, Job } from '@libre/contracts'
+import type { Approval, ApprovalViewProps, FeatureUI, Job } from '@openresearcher/contracts'
 import type { ComponentType } from 'react'
 import { uiModules } from '../modules.ui'
 

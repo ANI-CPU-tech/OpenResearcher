@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { hasProject } from '@libre/core'
+import { hasProject } from '@openresearcher/core'
 
 /**
  * Refuses a folder that cannot work. Checked before the open project is closed, so that picking a

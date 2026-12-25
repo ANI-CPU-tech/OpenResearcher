@@ -1,4 +1,4 @@
-import type { Paper } from '@libre/contracts'
+import type { Paper } from '@openresearcher/contracts'
 import type { FinalCheck } from '../db/schema'
 
 // The DOI check: every cited paper must exist, and its DOI must lead to the same title and year.
@@ -63,7 +63,7 @@ async function getJson<T>(
   const doFetch = opts.fetch ?? fetch
   const res = await doFetch(url, {
     signal: opts.signal,
-    headers: { 'User-Agent': 'LibreResearcher (open-source research app)' },
+    headers: { 'User-Agent': 'OpenResearcher (open-source research app)' },
   })
   if (!res.ok) return { status: res.status }
   return { status: res.status, body: (await res.json()) as T }

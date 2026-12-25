@@ -1,4 +1,4 @@
-import type { Approval, Job, Project } from '@libre/contracts'
+import type { Approval, Job, Project } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { draftOf, emptyWorkspace, reduceWorkspace } from '../src/renderer/store'
 

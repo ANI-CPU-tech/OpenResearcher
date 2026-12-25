@@ -1,7 +1,7 @@
 name: Experiment image
 
 # Builds packages/feature-experiments/image/Dockerfile for amd64 and arm64 and publishes it as
-# ghcr.io/logizel/libreresearcher-experiment:<VERSION>, where VERSION is the file next to the
+# ghcr.io/ani-cpu-tech/openresearcher-experiment:<VERSION>, where VERSION is the file next to the
 # Dockerfile. The app pulls exactly that tag, and builds the same Dockerfile itself when it cannot.
 #
 # A published version is never replaced: if the tag already exists, the run fails and asks for a
@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/logizel/libreresearcher-experiment
+  IMAGE: ghcr.io/ani-cpu-tech/openresearcher-experiment
 
 jobs:
   version:

@@ -1,4 +1,4 @@
-import { Button } from '@libre/ui'
+import { Button } from '@openresearcher/ui'
 
 /** Asked before a key is stored on a computer without secure key storage. */
 export function WeakStorageQuestion({

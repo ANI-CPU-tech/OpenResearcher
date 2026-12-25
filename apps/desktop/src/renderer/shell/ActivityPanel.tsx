@@ -1,4 +1,4 @@
-import type { Approval, Job, JobId } from '@libre/contracts'
+import type { Approval, Job, JobId } from '@openresearcher/contracts'
 import {
   ApprovalCard,
   Button,
@@ -10,7 +10,7 @@ import {
   type Status,
   StatusDot,
   Tooltip,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { ArrowUpRight, ChevronRight, Coffee, X } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { approvalView } from '../approvalViews'
@@ -139,7 +139,7 @@ export function ActivityPanel({
                 size="xs"
                 variant="ghost-muted"
                 className="self-start hover:text-destructive"
-                onClick={() => run(() => window.libre.invoke('jobs:cancel', job.id))}
+                onClick={() => run(() => window.openresearcher.invoke('jobs:cancel', job.id))}
               >
                 Cancel job
               </Button>

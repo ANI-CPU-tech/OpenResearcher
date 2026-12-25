@@ -26,7 +26,7 @@ afterEach(() => {
 })
 
 function setup() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'libre files ü-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher files ü-'))
   tmpDirs.push(root)
   const project = path.join(root, 'project')
   fs.mkdirSync(path.join(project, 'pdfs'), { recursive: true })

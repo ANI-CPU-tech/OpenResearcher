@@ -9,9 +9,9 @@ import {
   type RunId,
   type SectionId,
   SectionIdSchema,
-} from '@libre/contracts'
-import { createFakePorts, fixtures } from '@libre/contracts/testing'
-import { createModelRegistry, MissingKeyError, UnassignedAgentError } from '@libre/core'
+} from '@openresearcher/contracts'
+import { createFakePorts, fixtures } from '@openresearcher/contracts/testing'
+import { createModelRegistry, MissingKeyError, UnassignedAgentError } from '@openresearcher/core'
 import type { LanguageModel } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { eq } from 'drizzle-orm'

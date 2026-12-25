@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { LibreApi } from '@libre/contracts'
+import type { OpenResearcherApi } from '@openresearcher/contracts'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -43,7 +43,7 @@ const overview: IdeasOverview = {
 describe('ideas home screen', () => {
   it('shows gaps as argument maps and answers the pending approval with the pick', async () => {
     const calls: unknown[][] = []
-    window.libre = {
+    window.openresearcher = {
       invoke: vi.fn(async (channel: string, arg?: unknown) => {
         calls.push([channel, arg])
         if (channel === 'feature:call') return overview
@@ -58,7 +58,7 @@ describe('ideas home screen', () => {
           ]
         }
         return []
-      }) as unknown as LibreApi['invoke'],
+      }) as unknown as OpenResearcherApi['invoke'],
       on: () => () => {},
     }
     render(

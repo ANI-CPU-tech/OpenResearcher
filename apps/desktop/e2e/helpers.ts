@@ -40,7 +40,7 @@ export function invoker(page: Page) {
   const invoke = (channel: string, arg?: unknown): Promise<unknown> =>
     page.evaluate(
       ([channel, arg]) =>
-        (window.libre.invoke as (c: string, a?: unknown) => Promise<unknown>)(
+        (window.openresearcher.invoke as (c: string, a?: unknown) => Promise<unknown>)(
           channel as string,
           arg,
         ).catch((e: Error) => `Error: ${e.message}`),

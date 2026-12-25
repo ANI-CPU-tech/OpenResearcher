@@ -1,4 +1,12 @@
-import type { CheckResult, Claim, Passage, PassageId, Ports, Run, RunId } from '@libre/contracts'
+import type {
+  CheckResult,
+  Claim,
+  Passage,
+  PassageId,
+  Ports,
+  Run,
+  RunId,
+} from '@openresearcher/contracts'
 
 export interface ResolvedClaimEvidence {
   passages: Passage[]

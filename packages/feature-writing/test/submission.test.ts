@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import type { AuditEntry, Paper } from '@libre/contracts'
-import { createFakePorts, fixtures } from '@libre/contracts/testing'
+import type { AuditEntry, Paper } from '@openresearcher/contracts'
+import { createFakePorts, fixtures } from '@openresearcher/contracts/testing'
 import { describe, expect, it } from 'vitest'
 import { checkPaper, doiCheck, titlesMatch } from '../src/checks/doi'
 import { sharedShingle, similarityCheck, withoutQuotes } from '../src/checks/similarity'
@@ -440,7 +440,7 @@ describe('Zotero mapping', () => {
 
 describe('export tools', () => {
   it('refuses a citation style whose checksum does not match the pin', async () => {
-    const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-tools-'))
+    const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-tools-'))
     try {
       const body = new TextEncoder().encode('<style>changed</style>')
       const fetch = (async () => new Response(body)) as unknown as typeof globalThis.fetch

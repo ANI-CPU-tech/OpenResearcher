@@ -1,4 +1,4 @@
-import { Button, Tooltip } from '@libre/ui'
+import { Button, Tooltip } from '@openresearcher/ui'
 import { ArrowLeft, ArrowRight, PanelLeft } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { mod } from './useShortcuts'

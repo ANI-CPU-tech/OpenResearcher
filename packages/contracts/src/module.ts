@@ -116,7 +116,7 @@ export interface QueryContext extends WorkContext {
 }
 
 /**
- * A function a screen can call, with `featureCall` or `useFeatureCall` from `@libre/ui`. Queries do
+ * A function a screen can call, with `featureCall` or `useFeatureCall` from `@openresearcher/ui`. Queries do
  * not wait behind jobs. They may write to the module's own tables.
  */
 export interface QueryHandler<I> {

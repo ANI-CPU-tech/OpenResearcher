@@ -23,7 +23,7 @@ afterEach(() => {
   }
 })
 const tmpFile = () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-settings-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-settings-'))
   tmpDirs.push(dir)
   return path.join(dir, 'nested', 'settings.json')
 }

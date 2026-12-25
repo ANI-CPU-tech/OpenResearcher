@@ -1,5 +1,10 @@
-import { type FeatureModule, type JobHandler, type ProgressData, sharedJob } from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
+import {
+  type FeatureModule,
+  type JobHandler,
+  type ProgressData,
+  sharedJob,
+} from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core'
 import { z } from 'zod'
 import { literatureSeedJobs, literatureSeedQueries } from './literature'

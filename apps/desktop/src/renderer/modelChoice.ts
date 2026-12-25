@@ -4,7 +4,7 @@ import {
   type ModelAssignment,
   type ModelRef,
   type ProviderConfig,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 
 // How Settings shows model choices: one default model for every agent, a few agents with their
 // own, and the claim checker, which always needs two models of different families.

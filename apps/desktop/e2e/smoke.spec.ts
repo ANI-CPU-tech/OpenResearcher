@@ -42,7 +42,7 @@ const nav = (address: '/projects' | '/jobs' | '/approvals' | '/settings') =>
 const invoke = (channel: string, arg?: unknown) =>
   page.evaluate(
     ([channel, arg]) =>
-      (window.libre.invoke as (c: string, a?: unknown) => Promise<unknown>)(
+      (window.openresearcher.invoke as (c: string, a?: unknown) => Promise<unknown>)(
         channel as string,
         arg,
       ).catch((e: Error) => e.message),
@@ -54,7 +54,7 @@ const startJob = (type: string, input: unknown) =>
   invoke('jobs:enqueue', { module: 'test', type, input })
 
 test.beforeEach(async () => {
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'libre e2e ü-'))
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher e2e ü-'))
   projectDir = path.join(tmp, 'project')
   await launch()
 })
@@ -71,7 +71,7 @@ test('demo job runs through approval and audit', async () => {
     if (m.type() === 'error') pageErrors.push(m.text())
   })
 
-  await expect(page).toHaveTitle(/LibreResearcher/)
+  await expect(page).toHaveTitle(/OpenResearcher/)
   await nav('/jobs').click()
   await startJob('test.demo', { label: 'demo' })
   // While it waits, the job shows what it works on now.
@@ -115,9 +115,9 @@ test('feature calls: data, binary data, files, errors and change events', async 
   await expect(nav('/jobs')).toBeVisible()
   const result = await page.evaluate(async () => {
     const changes: unknown[] = []
-    window.libre.on('data:changed', (change) => changes.push(change))
+    window.openresearcher.on('data:changed', (change) => changes.push(change))
     const call = (name: string, input?: unknown) =>
-      window.libre
+      window.openresearcher
         .invoke('feature:call', { module: 'test', name, input })
         .catch((e: Error) => e.message)
     await call('items.add', { label: 'from the page' })
@@ -177,7 +177,7 @@ test('the page is locked down', async () => {
       const w = window as unknown as {
         require?: unknown
         process?: unknown
-        libre: {
+        openresearcher: {
           invoke(k: string, arg?: unknown): Promise<unknown>
           on(k: string, cb: () => void): void
         }
@@ -185,7 +185,7 @@ test('the page is locked down', async () => {
       const message = (p: Promise<unknown>) => p.then(String, (e: Error) => e.message)
       let badEvent = ''
       try {
-        w.libre.on('keys:leak', () => {})
+        w.openresearcher.on('keys:leak', () => {})
       } catch (e) {
         badEvent = (e as Error).message
       }
@@ -198,9 +198,9 @@ test('the page is locked down', async () => {
       document.body.append(script)
       return {
         node: [typeof w.require, typeof w.process],
-        api: Object.keys(w.libre).sort(),
-        badChannel: await message(w.libre.invoke('keys:get', 'oa')),
-        badRequest: await message(w.libre.invoke('project:open', { dir: 1 })),
+        api: Object.keys(w.openresearcher).sort(),
+        badChannel: await message(w.openresearcher.invoke('keys:get', 'oa')),
+        badRequest: await message(w.openresearcher.invoke('project:open', { dir: 1 })),
         badEvent,
         inlineScript: [await blocked, 'inlineScriptRan' in window],
         popup: window.open('https://example.com') === null,
@@ -246,7 +246,7 @@ test('the page is locked down', async () => {
   if (after.script !== 'ran')
     test.info().annotations.push({ type: 'script', description: after.script })
   expect(after.wasPrevented, `script ${after.script}`).toBe(true)
-  expect(after.url).toMatch(/^app:\/\/libre\/index\.html/)
+  expect(after.url).toMatch(/^app:\/\/openresearcher\/index\.html/)
 })
 
 test('the page cannot read files of the computer', async () => {
@@ -285,9 +285,9 @@ test('the page cannot read files of the computer', async () => {
         viaXhr,
         script: await tryScript(scriptUrl),
         ran: 'privateRan' in window,
-        outside: await tryFetch('app://libre/..%2f..%2fpackage.json'),
+        outside: await tryFetch('app://openresearcher/..%2f..%2fpackage.json'),
         otherHost: await tryFetch('app://other/index.html'),
-        own: (await tryFetch('app://libre/index.html')).slice(0, 3),
+        own: (await tryFetch('app://openresearcher/index.html')).slice(0, 3),
         protocol: location.protocol,
       }
     },
@@ -439,7 +439,7 @@ test('the assistant runs a slash command and shows the agent at work', async () 
 test('the worker restarts once after a crash, then reports the error', async () => {
   const workerPid = () =>
     app.evaluate(
-      ({ app }) => app.getAppMetrics().find((m) => m.name === 'LibreResearcher worker')?.pid,
+      ({ app }) => app.getAppMetrics().find((m) => m.name === 'OpenResearcher worker')?.pid,
     )
   const killWorker = async () => {
     const pid = await workerPid()

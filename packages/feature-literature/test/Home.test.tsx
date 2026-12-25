@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { LibreApi } from '@libre/contracts'
+import type { OpenResearcherApi } from '@openresearcher/contracts'
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -22,10 +22,10 @@ const overview: LiteratureOverview = {
 
 describe('literature home screen', () => {
   it('shows its title, the counts, the next step and links to the screens', async () => {
-    window.libre = {
+    window.openresearcher = {
       invoke: vi.fn(async (channel: string) =>
         channel === 'feature:call' ? overview : undefined,
-      ) as unknown as LibreApi['invoke'],
+      ) as unknown as OpenResearcherApi['invoke'],
       on: () => () => {},
     }
     render(
@@ -51,10 +51,10 @@ describe('literature home screen', () => {
       includedWithText: 0,
       chatMessages: 0,
     }
-    window.libre = {
+    window.openresearcher = {
       invoke: vi.fn(async (channel: string) =>
         channel === 'feature:call' ? empty : undefined,
-      ) as unknown as LibreApi['invoke'],
+      ) as unknown as OpenResearcherApi['invoke'],
       on: () => () => {},
     }
     render(

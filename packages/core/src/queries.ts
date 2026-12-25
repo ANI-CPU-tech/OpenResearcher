@@ -5,7 +5,7 @@ import type {
   Ports,
   QueryContext,
   QueryHandler,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { writeAudit } from './audit'
 import type { ProjectHandle } from './db/open'
 import { readProjectFile } from './db/projectFiles'

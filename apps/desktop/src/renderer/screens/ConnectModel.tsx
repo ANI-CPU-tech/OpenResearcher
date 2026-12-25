@@ -1,4 +1,4 @@
-import { Badge, Button, Input, Label, LoadingState } from '@libre/ui'
+import { Badge, Button, Input, Label, LoadingState } from '@openresearcher/ui'
 import { Check } from 'lucide-react'
 import { useId, useState } from 'react'
 import {
@@ -59,7 +59,7 @@ export function ConnectModelForm({ onDone }: { onDone: () => Promise<void> }) {
   }
 
   const loadModels = async (providerId: string) => {
-    const result = await window.libre.invoke('keys:models', providerId)
+    const result = await window.openresearcher.invoke('keys:models', providerId)
     if (result.ok) {
       const sorted = sortModels(result.models)
       setModels({ status: 'ok', models: sorted })
@@ -74,7 +74,7 @@ export function ConnectModelForm({ onDone }: { onDone: () => Promise<void> }) {
       setFailed(null)
       const secret = preset.noKey ? NO_KEY : key.trim()
       if (secret === '') throw new Error(`Paste your ${preset.label} key.`)
-      const current = await window.libre.invoke('settings:get')
+      const current = await window.openresearcher.invoke('settings:get')
       const added = withProvider(current, {
         id: preset.id,
         kind: preset.kind,
@@ -82,8 +82,9 @@ export function ConnectModelForm({ onDone }: { onDone: () => Promise<void> }) {
         family: preset.family,
       })
       // The provider must be in settings before its key can be stored.
-      if (added.settings !== current) await window.libre.invoke('settings:set', added.settings)
-      const result = await window.libre.invoke('keys:set', {
+      if (added.settings !== current)
+        await window.openresearcher.invoke('settings:set', added.settings)
+      const result = await window.openresearcher.invoke('keys:set', {
         providerId: added.providerId,
         key: secret,
         ...(allowWeak ? { allowWeak } : {}),
@@ -101,7 +102,7 @@ export function ConnectModelForm({ onDone }: { onDone: () => Promise<void> }) {
 
   const test = async (providerId: string, model: string) => {
     setFailed(null)
-    const result = await window.libre.invoke('keys:test', { providerId, modelId: model })
+    const result = await window.openresearcher.invoke('keys:test', { providerId, modelId: model })
     if (result.ok) await onDone()
     else setFailed(result.error ?? 'unknown reason')
   }
@@ -112,8 +113,8 @@ export function ConnectModelForm({ onDone }: { onDone: () => Promise<void> }) {
       const model = modelId.trim()
       if (model === '') throw new Error('Pick or type a model.')
       const [settings, keys] = await Promise.all([
-        window.libre.invoke('settings:get'),
-        window.libre.invoke('keys:status'),
+        window.openresearcher.invoke('settings:get'),
+        window.openresearcher.invoke('keys:status'),
       ])
       const chosen = withFirstModel(
         settings,
@@ -121,7 +122,7 @@ export function ConnectModelForm({ onDone }: { onDone: () => Promise<void> }) {
         { kind: preset.kind, baseURL: preset.baseURL ?? baseURL, modelId: model },
         tried,
       )
-      await window.libre.invoke('settings:set', chosen.settings)
+      await window.openresearcher.invoke('settings:set', chosen.settings)
       setTried((list) => (list.includes(chosen.providerId) ? list : [...list, chosen.providerId]))
       await test(chosen.providerId, model)
     })

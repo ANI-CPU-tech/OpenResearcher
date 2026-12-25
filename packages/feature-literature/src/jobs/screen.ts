@@ -8,7 +8,7 @@ import {
   PassageIdSchema,
   type ScreeningOutput,
   ScreeningOutputSchema,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { generateText, Output } from 'ai'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { z } from 'zod'

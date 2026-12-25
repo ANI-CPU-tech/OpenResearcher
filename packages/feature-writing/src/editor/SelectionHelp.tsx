@@ -1,4 +1,4 @@
-import { appRoutes, type Passage } from '@libre/contracts'
+import { appRoutes, type Passage } from '@openresearcher/contracts'
 import {
   Button,
   ContextCards,
@@ -7,7 +7,7 @@ import {
   LoadingState,
   type SelectionAction,
   SelectionActions,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { type ReactNode, useState } from 'react'
 import { useNavigate } from 'react-router'
 

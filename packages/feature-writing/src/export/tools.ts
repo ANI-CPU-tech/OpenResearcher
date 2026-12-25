@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { downloadVerified, runProgram, withLock } from '@libre/core'
+import { downloadVerified, runProgram, withLock } from '@openresearcher/core'
 import type { CitationStyle } from '../venues'
 
 // Pandoc (and Typst, for PDF) are downloaded the first time the researcher exports, like uv for

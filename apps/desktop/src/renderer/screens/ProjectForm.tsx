@@ -1,5 +1,5 @@
-import type { ProjectCreateRequest } from '@libre/contracts'
-import { Button, Input, Label } from '@libre/ui'
+import type { ProjectCreateRequest } from '@openresearcher/contracts'
+import { Button, Input, Label } from '@openresearcher/ui'
 import { FolderOpen } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { ErrorNote } from '../ErrorNote'
@@ -47,7 +47,7 @@ export function ProjectForm({
 
   const pickFolder = () =>
     run(async () => {
-      const folder = await window.libre.invoke('project:pickDir')
+      const folder = await window.openresearcher.invoke('project:pickDir')
       if (folder !== null) setDir(folder)
     })
 

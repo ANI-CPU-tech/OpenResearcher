@@ -1,5 +1,5 @@
-import type { SecretId, SettingHelp } from '@libre/contracts'
-import { Badge, Button, Input, invoke, Label } from '@libre/ui'
+import type { SecretId, SettingHelp } from '@openresearcher/contracts'
+import { Badge, Button, Input, invoke, Label } from '@openresearcher/ui'
 import { KeyRound, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { ErrorNote } from '../ErrorNote'

@@ -8,8 +8,8 @@ import {
   type JobHandler,
   type ModelRef,
   type ProgressData,
-} from '@libre/contracts'
-import { describeModelError, PYTHON_VERSION } from '@libre/core'
+} from '@openresearcher/contracts'
+import { describeModelError, PYTHON_VERSION } from '@openresearcher/core'
 import { z } from 'zod'
 import {
   draftPrompt,

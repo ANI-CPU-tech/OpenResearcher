@@ -1,4 +1,4 @@
-import { type Paper, personAuthors } from '@libre/contracts'
+import { type Paper, personAuthors } from '@openresearcher/contracts'
 
 // References for the export, made only from the paper records the project collected: BibTeX for
 // the LaTeX export and CSL JSON for Pandoc's citeproc. Nothing here is written by a model.

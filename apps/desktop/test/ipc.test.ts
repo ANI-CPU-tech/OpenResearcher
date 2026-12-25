@@ -10,8 +10,8 @@ import {
   type Project,
   ProjectIdSchema,
   type Settings,
-} from '@libre/contracts'
-import { createKeyVault, type KeyVaultCrypto } from '@libre/core'
+} from '@openresearcher/contracts'
+import { createKeyVault, type KeyVaultCrypto } from '@openresearcher/core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { createIpcRouter, type IpcRouterDeps, registerIpc } from '../src/main/ipc'
@@ -80,7 +80,7 @@ const project: Project = {
 }
 
 function setup(backend = 'gnome_libsecret', overrides: Partial<IpcRouterDeps> = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-ipc-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-ipc-'))
   tmpDirs.push(dir)
   const crypto: KeyVaultCrypto = {
     isAvailable: () => true,

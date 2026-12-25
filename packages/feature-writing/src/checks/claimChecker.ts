@@ -1,4 +1,10 @@
-import type { Claim, ClaimCheckerOutput, ModelRef, ModelRegistry, Passage } from '@libre/contracts'
+import type {
+  Claim,
+  ClaimCheckerOutput,
+  ModelRef,
+  ModelRegistry,
+  Passage,
+} from '@openresearcher/contracts'
 import {
   describeModelError,
   JobCancelledError,
@@ -9,7 +15,7 @@ import {
   TimeLimitError,
   UnassignedAgentError,
   waitOnRateLimit,
-} from '@libre/core'
+} from '@openresearcher/core'
 import { generateText, type LanguageModel, Output } from 'ai'
 import { z } from 'zod'
 

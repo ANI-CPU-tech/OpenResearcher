@@ -1,4 +1,4 @@
-import { newId, type Project, ProjectIdSchema, type Settings } from '@libre/contracts'
+import { newId, type Project, ProjectIdSchema, type Settings } from '@openresearcher/contracts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createWorkerHost, type WorkerConnection } from '../src/main/workerHost'
 import type { MainToWorker, WorkerToMain } from '../src/shared/protocol'

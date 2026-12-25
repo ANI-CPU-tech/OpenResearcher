@@ -1,4 +1,4 @@
-import { GapIdSchema, type ModelRef, type Run } from '@libre/contracts'
+import { GapIdSchema, type ModelRef, type Run } from '@openresearcher/contracts'
 import { z } from 'zod'
 
 // Shapes shared by the worker and the screens. Zod only: the renderer imports this file.
@@ -49,7 +49,7 @@ export const PythonVersionSchema = z
   .string()
   .regex(/^3\.\d{1,2}\.\d{1,3}$/, 'expected an exact Python version, such as 3.12.16')
 
-/** `name==version`, as in a requirements file. `@libre/core` normalizes and checks it again. */
+/** `name==version`, as in a requirements file. `@openresearcher/core` normalizes and checks it again. */
 export const RequirementSchema = z
   .string()
   .regex(

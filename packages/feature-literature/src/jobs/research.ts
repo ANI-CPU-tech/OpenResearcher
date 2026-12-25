@@ -6,7 +6,7 @@ import {
   type ResearchInput,
   ResearchInputSchema,
   type SearchLogEntry,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { getStoredPaper } from '../db/papers'
 import { latestApprovedPlan } from '../db/plans'
 import type { SourceClient } from '../sources/types'

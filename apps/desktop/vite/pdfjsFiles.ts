@@ -20,7 +20,7 @@ function findPdfjs(): string | null {
 /** Puts those folders at `pdfjs/` beside the page. PDF.js needs fixed names, so they are copied. */
 export function pdfjsFiles(root: string | null = findPdfjs()): Plugin {
   return {
-    name: 'libre:pdfjs-files',
+    name: 'openresearcher:pdfjs-files',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const [, folder, file] =

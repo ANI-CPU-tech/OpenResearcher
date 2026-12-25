@@ -1,11 +1,11 @@
-import type { IpcEvents, Job, LibreApi } from '@libre/contracts'
+import type { IpcEvents, Job, OpenResearcherApi } from '@openresearcher/contracts'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { featureCall, invoke, useApprovals, useFeatureCall, useJobs } from '../src'
 
 type Answer = (channel: string, arg: unknown) => unknown
 
-/** Puts a fake `window.libre` in place. `send` plays an event from the app. */
+/** Puts a fake `window.openresearcher` in place. `send` plays an event from the app. */
 function fakeApp(answer: Answer) {
   const listeners = new Map<string, Set<(payload: never) => void>>()
   const calls: unknown[][] = []
@@ -13,8 +13,8 @@ function fakeApp(answer: Answer) {
     calls.push([channel, arg])
     return answer(channel, arg)
   })
-  window.libre = {
-    invoke: invoked as unknown as LibreApi['invoke'],
+  window.openresearcher = {
+    invoke: invoked as unknown as OpenResearcherApi['invoke'],
     on(channel, cb) {
       const set = listeners.get(channel) ?? new Set()
       listeners.set(channel, set)

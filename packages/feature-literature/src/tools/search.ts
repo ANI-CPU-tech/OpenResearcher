@@ -6,7 +6,7 @@ import type {
   SearchLogEntry,
   SecretId,
   SourceId,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { savePapers } from '../db/papers'
 import { lit_SearchLog } from '../db/schema'

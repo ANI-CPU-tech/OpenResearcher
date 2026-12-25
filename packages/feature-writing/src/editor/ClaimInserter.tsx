@@ -1,5 +1,5 @@
-import type { Passage, Run } from '@libre/contracts'
-import { Button, featureCall, Input, Textarea } from '@libre/ui'
+import type { Passage, Run } from '@openresearcher/contracts'
+import { Button, featureCall, Input, Textarea } from '@openresearcher/ui'
 import { type FormEvent, useState } from 'react'
 
 export interface NewClaim {

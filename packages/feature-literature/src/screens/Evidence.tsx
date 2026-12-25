@@ -1,4 +1,4 @@
-import type { EvidenceCell, Job } from '@libre/contracts'
+import type { EvidenceCell, Job } from '@openresearcher/contracts'
 import {
   Alert,
   Button,
@@ -14,7 +14,7 @@ import {
   useFeatureCall,
   useJobProgress,
   useJobs,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import type { EvidencePaper, EvidenceTable } from '../types'

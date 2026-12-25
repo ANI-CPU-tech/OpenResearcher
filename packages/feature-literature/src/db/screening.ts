@@ -1,4 +1,4 @@
-import type { EvidenceCell, PaperId, ScreeningDecision } from '@libre/contracts'
+import type { EvidenceCell, PaperId, ScreeningDecision } from '@openresearcher/contracts'
 import { and, asc, eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { lit_Evidence, lit_Passages, lit_Screening } from './schema'

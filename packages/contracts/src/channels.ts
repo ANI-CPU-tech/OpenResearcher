@@ -1,6 +1,6 @@
 import type { IpcEventChannel, IpcInvokeChannel } from './ipc'
 
-// Plain lists of every channel, imported as `@libre/contracts/channels`. No Zod in this file: the
+// Plain lists of every channel, imported as `@openresearcher/contracts/channels`. No Zod in this file: the
 // preload bundles it. The compiler complains if a channel of `ipc.ts` is missing here.
 
 const invoke: Record<IpcInvokeChannel, true> = {

@@ -1,4 +1,4 @@
-import { type Citation, type Paper, paperDedupKey, type SourceId } from '@libre/contracts'
+import { type Citation, type Paper, paperDedupKey, type SourceId } from '@openresearcher/contracts'
 import { type StoredPaper, saveCitations, savePapers } from '../db/papers'
 import { createSourceHttp } from '../sources/http'
 import { openAlexClient } from '../sources/openalex'

@@ -1,4 +1,4 @@
-import type { JobId } from '@libre/contracts'
+import type { JobId } from '@openresearcher/contracts'
 import { PauseForApproval } from './approvals'
 
 /** A run called `ctx.step()` more often than its `maxSteps` limit allows. Not retried. */

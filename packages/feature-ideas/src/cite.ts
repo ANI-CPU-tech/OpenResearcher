@@ -1,4 +1,4 @@
-import type { Paper } from '@libre/contracts'
+import type { Paper } from '@openresearcher/contracts'
 
 /** "Najm et al. 2026": how a gap or an argument names a paper for people. */
 export function shortCite(paper: Pick<Paper, 'authors' | 'year' | 'title'>): string {

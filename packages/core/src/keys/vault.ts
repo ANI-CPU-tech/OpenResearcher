@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import type { KeySetResult } from '@libre/contracts'
+import type { KeySetResult } from '@openresearcher/contracts'
 
 /** The slice of Electron `safeStorage` the vault needs. Injected so core never imports Electron. */
 export interface KeyVaultCrypto {

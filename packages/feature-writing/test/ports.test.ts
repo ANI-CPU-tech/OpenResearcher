@@ -1,6 +1,6 @@
-import { PortUnavailableError } from '@libre/contracts'
-import { createFakePorts, fixtures } from '@libre/contracts/testing'
-import { wirePorts } from '@libre/core'
+import { PortUnavailableError } from '@openresearcher/contracts'
+import { createFakePorts, fixtures } from '@openresearcher/contracts/testing'
+import { wirePorts } from '@openresearcher/core'
 import { describe, expect, it } from 'vitest'
 import { loadClaimPassages } from '../src/checks/loadPassages'
 

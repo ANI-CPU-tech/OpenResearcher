@@ -1,4 +1,4 @@
-import type { AuditEntry, Job } from '@libre/contracts'
+import type { AuditEntry, Job } from '@openresearcher/contracts'
 import {
   Button,
   cn,
@@ -8,7 +8,7 @@ import {
   ProgressLog,
   ProgressSummary,
   StatusDot,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { Activity, ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ErrorNote } from '../ErrorNote'
@@ -25,7 +25,7 @@ function useAudit({ project, jobs }: Workspace): AuditEntry[] {
   useEffect(() => {
     if (!project) return setAudit([])
     let current = true
-    window.libre.invoke('audit:list').then(
+    window.openresearcher.invoke('audit:list').then(
       (entries) => current && setAudit(entries),
       () => {},
     )
@@ -200,7 +200,7 @@ export function Jobs({ workspace }: { workspace: Workspace }) {
                     size="xs"
                     variant="ghost-muted"
                     className="hover:text-destructive"
-                    onClick={() => run(() => window.libre.invoke('jobs:cancel', job.id))}
+                    onClick={() => run(() => window.openresearcher.invoke('jobs:cancel', job.id))}
                   >
                     Cancel
                   </Button>

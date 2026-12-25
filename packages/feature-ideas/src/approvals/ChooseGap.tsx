@@ -1,4 +1,4 @@
-import type { ApprovalViewProps, GapId } from '@libre/contracts'
+import type { ApprovalViewProps, GapId } from '@openresearcher/contracts'
 import {
   Button,
   RecommendationCard,
@@ -6,7 +6,7 @@ import {
   signalOf,
   useFeatureCall,
   ValuePill,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import type { IdeasOverview } from '../types'
 
 const KIND_LABEL = {

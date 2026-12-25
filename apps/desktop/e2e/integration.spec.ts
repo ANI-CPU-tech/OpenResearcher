@@ -31,7 +31,7 @@ let page: Page
 let server: Awaited<ReturnType<typeof servePdf>>
 
 test.beforeEach(async () => {
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'libre e2e ü-'))
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher e2e ü-'))
   server = await servePdf(PDF)
   ;({ app, page } = await launchApp({
     profileDir: path.join(tmp, 'profile'),

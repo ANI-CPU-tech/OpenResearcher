@@ -16,7 +16,7 @@ import {
   useApprovals,
   useFeatureCall,
   useJobs,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { useEffect, useState } from 'react'
 import { CITATION_STYLES, type CitationStyle, VENUE_PRESETS, type VenueProfile } from '../venues'
 import { lastFailed } from './lastFailed'

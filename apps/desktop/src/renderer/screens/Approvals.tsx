@@ -1,5 +1,5 @@
-import type { Approval, Job } from '@libre/contracts'
-import { ApprovalCard, EmptyState } from '@libre/ui'
+import type { Approval, Job } from '@openresearcher/contracts'
+import { ApprovalCard, EmptyState } from '@openresearcher/ui'
 import { Inbox } from 'lucide-react'
 import { approvalView } from '../approvalViews'
 import { APPROVAL_TITLES } from '../assistant/logic'

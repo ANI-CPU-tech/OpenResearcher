@@ -7,11 +7,11 @@
 // latest.yml looks like this (electron-builder writes it):
 //   version: 0.1.0
 //   files:
-//     - url: LibreResearcher-Setup-0.1.0.exe
+//     - url: OpenResearcher-Setup-0.1.0.exe
 //       sha512: <base64>
 //       size: 123
 //       blockMapSize: 456
-//   path: LibreResearcher-Setup-0.1.0.exe
+//   path: OpenResearcher-Setup-0.1.0.exe
 //   sha512: <base64>
 //   releaseDate: '2026-12-07T10:00:00.000Z'
 //

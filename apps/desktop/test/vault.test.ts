@@ -45,7 +45,7 @@ function linuxSafeStorage(backend: string) {
 }
 
 const vaultFile = () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-vault-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-vault-'))
   tmpDirs.push(dir)
   return path.join(dir, 'keys.json')
 }

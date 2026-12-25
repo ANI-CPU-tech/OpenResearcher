@@ -1,4 +1,10 @@
-import type { ApprovalKind, AuditEntry, JobStatus, ModelRef, ModuleId } from '@libre/contracts'
+import type {
+  ApprovalKind,
+  AuditEntry,
+  JobStatus,
+  ModelRef,
+  ModuleId,
+} from '@openresearcher/contracts'
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 
 /** Single row: the project's identity and search scope. Mirrors the contracts `Project`. */

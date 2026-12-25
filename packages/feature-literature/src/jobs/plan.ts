@@ -6,7 +6,7 @@ import {
   type PlannerOutput,
   PlannerOutputSchema,
   sharedJob,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { generateText, Output } from 'ai'
 import { z } from 'zod'
 import { plannerPrompt } from '../agents/planner'

@@ -1,5 +1,5 @@
-import type { ProjectCreateRequest } from '@libre/contracts'
-import { Button, buttonVariants } from '@libre/ui'
+import type { ProjectCreateRequest } from '@openresearcher/contracts'
+import { Button, buttonVariants } from '@openresearcher/ui'
 import { ArrowRight, Check } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -33,7 +33,7 @@ export function Welcome({
   if (status === null) {
     return (
       <section className="app-screen">
-        <h1>Welcome to LibreResearcher</h1>
+        <h1>Welcome to OpenResearcher</h1>
         <ErrorNote message={error} />
       </section>
     )
@@ -43,7 +43,7 @@ export function Welcome({
 
   return (
     <section className="app-screen">
-      <h1>Welcome to LibreResearcher</h1>
+      <h1>Welcome to OpenResearcher</h1>
       <p>Two steps get you started: a model to work with, then a project for your topic.</p>
       <ErrorNote message={error} />
 
@@ -136,9 +136,9 @@ function ProjectStep({ onDone }: { onDone: (outcome: ProjectOutcome) => Promise<
 
   const openExisting = () =>
     working(async () => {
-      const dir = await window.libre.invoke('project:pickDir')
+      const dir = await window.openresearcher.invoke('project:pickDir')
       if (dir === null) return
-      await window.libre.invoke('project:open', { dir })
+      await window.openresearcher.invoke('project:open', { dir })
       await onDone({ kind: 'opened' })
     })
 

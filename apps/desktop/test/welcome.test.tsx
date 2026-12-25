@@ -2,13 +2,13 @@
 import {
   type KeySetResult,
   type KeyTestResult,
-  type LibreApi,
+  type OpenResearcherApi,
   type Project,
   type ProjectId,
   type Settings,
   SettingsSchema,
   sharedJob,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -50,7 +50,7 @@ function fakeMain(replies: Record<string, (arg: unknown) => unknown>) {
     if (!reply) throw new Error(`unexpected call: ${channel}`)
     return reply(arg)
   })
-  window.libre = { invoke, on: () => () => {} } as unknown as LibreApi
+  window.openresearcher = { invoke, on: () => () => {} } as unknown as OpenResearcherApi
   return { calls, channels: () => calls.map(([c]) => c), settings: () => settings }
 }
 

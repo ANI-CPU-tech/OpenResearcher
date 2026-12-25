@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import { type JobHandler, sharedJob } from '@libre/contracts'
-import { retryOnBadShape } from '@libre/core'
+import { type JobHandler, sharedJob } from '@openresearcher/contracts'
+import { retryOnBadShape } from '@openresearcher/core'
 import { generateText, Output } from 'ai'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'

@@ -1,4 +1,4 @@
-import { PlannerOutputSchema } from '@libre/contracts'
+import { PlannerOutputSchema } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { createLiteratureModule } from '../src/worker'
 import { setup } from './setup'

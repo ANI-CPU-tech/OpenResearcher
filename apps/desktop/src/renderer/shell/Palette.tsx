@@ -1,4 +1,4 @@
-import { CommandPalette, type PaletteItem, setTheme } from '@libre/ui'
+import { CommandPalette, type PaletteItem, setTheme } from '@openresearcher/ui'
 import { FolderOpen, Monitor, Moon, Play, Sun } from 'lucide-react'
 import { useMemo } from 'react'
 import { COMMANDS } from '../assistant/logic'
@@ -114,7 +114,7 @@ export function Palette({
       hint: p.dir.length > 32 ? `…${p.dir.slice(-31)}` : p.dir,
       icon: <FolderOpen />,
       onSelect: () =>
-        void window.libre
+        void window.openresearcher
           .invoke('project:open', { dir: p.dir })
           .then(() => onProjectOpened())
           .then(() => openScreen('/assistant'))

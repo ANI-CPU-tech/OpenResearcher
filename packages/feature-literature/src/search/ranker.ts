@@ -1,4 +1,4 @@
-import type { Paper } from '@libre/contracts'
+import type { Paper } from '@openresearcher/contracts'
 
 export interface LabeledPaper {
   paper: Paper

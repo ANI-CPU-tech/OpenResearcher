@@ -1,5 +1,5 @@
-import type { ApprovalViewProps } from '@libre/contracts'
-import { Button, cn, Icon, useFeatureCall } from '@libre/ui'
+import type { ApprovalViewProps } from '@openresearcher/contracts'
+import { Button, cn, Icon, useFeatureCall } from '@openresearcher/ui'
 import { useState } from 'react'
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>

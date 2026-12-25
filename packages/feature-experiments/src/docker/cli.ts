@@ -14,7 +14,7 @@ export interface Docker {
 
 /**
  * Docker settings of the researcher's own environment that the CLI needs to reach the right
- * engine (rootless Docker, Colima, a remote host). `@libre/core`'s `baseEnv` passes none of them.
+ * engine (rootless Docker, Colima, a remote host). `@openresearcher/core`'s `baseEnv` passes none of them.
  */
 const DOCKER_VARS = [
   'DOCKER_HOST',

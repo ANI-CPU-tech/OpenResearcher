@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { localModelThread } from '@libre/core'
+import { localModelThread } from '@openresearcher/core'
 
 export interface EmbedOptions {
   signal?: AbortSignal

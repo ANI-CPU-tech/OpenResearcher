@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import type { Gap } from '@libre/contracts'
-import { describeModelError, retryOnBadShape } from '@libre/core'
+import type { Gap } from '@openresearcher/contracts'
+import { describeModelError, retryOnBadShape } from '@openresearcher/core'
 import { generateText, type LanguageModel, Output } from 'ai'
 import { z } from 'zod'
 import { RequirementSchema } from './protocol'

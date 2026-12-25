@@ -1,4 +1,4 @@
-import { Alert } from '@libre/ui'
+import { Alert } from '@openresearcher/ui'
 
 /** An error under a form or a button: the same callout the feature screens use. */
 export function ErrorNote({ message }: { message: string | null }) {

@@ -6,7 +6,7 @@ import {
   RecentProjectSchema,
   type Settings,
   SettingsSchema,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { z } from 'zod'
 
 const MAX_RECENT = 10

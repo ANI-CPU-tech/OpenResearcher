@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import type { FeatureModule } from '@libre/contracts'
-import { createFakePorts } from '@libre/contracts/testing'
+import type { FeatureModule } from '@openresearcher/contracts'
+import { createFakePorts } from '@openresearcher/contracts/testing'
 import {
   coreMigrationsFolder,
   createBaseContext,
@@ -12,7 +12,7 @@ import {
   openProject,
   type ProjectHandle,
   type RunnerEvent,
-} from '@libre/core'
+} from '@openresearcher/core'
 import { afterEach } from 'vitest'
 import { migrationsFolder } from '../src/migrations'
 import { experimentsModule } from '../src/worker'
@@ -49,7 +49,7 @@ afterEach(() => {
 /** A new project in a temporary folder, with this module's jobs and queries ready to run. */
 export function setup(opts: { module?: FeatureModule; fakeScript?: string[] } = {}) {
   const module = opts.module ?? experimentsModule
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-experiments-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-experiments-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [
     { id: 'core', migrationsFolder: coreMigrationsFolder },

@@ -4,10 +4,10 @@ import type {
   ApprovalId,
   Job,
   JobId,
-  LibreApi,
+  OpenResearcherApi,
   Project,
   ProjectId,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -204,7 +204,7 @@ function fakeMain(replies: Record<string, (arg: unknown) => unknown> = {}) {
     if (channel === 'feature:call') throw new Error('no such module')
     return undefined
   })
-  window.libre = { invoke, on: () => () => {} } as unknown as LibreApi
+  window.openresearcher = { invoke, on: () => () => {} } as unknown as OpenResearcherApi
   return calls
 }
 

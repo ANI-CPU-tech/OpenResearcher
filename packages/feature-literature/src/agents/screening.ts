@@ -1,4 +1,4 @@
-import type { Paper, Passage } from '@libre/contracts'
+import type { Paper, Passage } from '@openresearcher/contracts'
 
 const MAX_PASSAGES = 8
 /** Longer passages and abstracts are cut in the prompt; the passage id stays, so it can be cited. */

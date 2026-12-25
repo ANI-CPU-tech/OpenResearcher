@@ -1,4 +1,9 @@
-import { type Passage, type PassageId, type QueryHandler, SectionIdSchema } from '@libre/contracts'
+import {
+  type Passage,
+  type PassageId,
+  type QueryHandler,
+  SectionIdSchema,
+} from '@openresearcher/contracts'
 import { asc, desc, eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { wr_CheckResults, wr_Claims, wr_Sections, wr_SectionVersions } from '../db/schema'

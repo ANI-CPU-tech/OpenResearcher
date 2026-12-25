@@ -1,5 +1,5 @@
-import type { KeyTestResult, ProviderConfig } from '@libre/contracts'
-import { Badge, Button, Combobox, Input, Label, Select } from '@libre/ui'
+import type { KeyTestResult, ProviderConfig } from '@openresearcher/contracts'
+import { Badge, Button, Combobox, Input, Label, Select } from '@openresearcher/ui'
 import { ChevronRight, KeyRound } from 'lucide-react'
 import { useState } from 'react'
 import { NO_KEY, presetOf } from '../../../shared/providerPresets'
@@ -48,7 +48,7 @@ export function ProviderCard({
   const testWith = async (modelId: string) => {
     setTest('running')
     try {
-      setTest(await window.libre.invoke('keys:test', { providerId: provider.id, modelId }))
+      setTest(await window.openresearcher.invoke('keys:test', { providerId: provider.id, modelId }))
     } catch (e) {
       setTest(null)
       throw e
@@ -58,7 +58,7 @@ export function ProviderCard({
   const saveKey = (allowWeak: boolean) =>
     run(async () => {
       setTest(null)
-      const result = await window.libre.invoke('keys:set', {
+      const result = await window.openresearcher.invoke('keys:set', {
         providerId: provider.id,
         key: preset?.noKey ? NO_KEY : key.trim(),
         ...(allowWeak ? { allowWeak } : {}),

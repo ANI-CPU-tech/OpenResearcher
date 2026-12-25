@@ -1,4 +1,4 @@
-import { paperDedupKey } from '@libre/contracts'
+import { paperDedupKey } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { listStoredPapers, savePapers } from '../src/db/papers'
 import { setup } from './setup'

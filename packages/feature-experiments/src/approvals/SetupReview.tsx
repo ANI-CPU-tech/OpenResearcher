@@ -1,5 +1,14 @@
-import type { ApprovalViewProps } from '@libre/contracts'
-import { Button, CodeBlock, cn, Input, Label, Select, Textarea, ValuePill } from '@libre/ui'
+import type { ApprovalViewProps } from '@openresearcher/contracts'
+import {
+  Button,
+  CodeBlock,
+  cn,
+  Input,
+  Label,
+  Select,
+  Textarea,
+  ValuePill,
+} from '@openresearcher/ui'
 import { useState } from 'react'
 import { LIMIT_BOUNDS, type SetupProposal, SetupProposalSchema } from '../protocol'
 

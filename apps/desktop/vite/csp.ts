@@ -24,7 +24,7 @@ const DEV_POLICY = {
 export function contentSecurityPolicy(): Plugin {
   let dev = false
   return {
-    name: 'libre:csp',
+    name: 'openresearcher:csp',
     configResolved(config) {
       dev = config.command === 'serve'
     },

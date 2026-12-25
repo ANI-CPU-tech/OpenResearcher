@@ -17,7 +17,7 @@ import {
   newId,
   type Ports,
   sharedJobs,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
 import { writeAudit } from '../audit'
 import type { ProjectHandle } from '../db/open'
@@ -141,7 +141,7 @@ const messageOf = (e: unknown): string =>
   describeModelError(e) ?? (e instanceof Error ? e.message : String(e))
 
 /**
- * Throws if a module handles a job of `sharedJobs` (in `@libre/contracts`) that is not its own, or
+ * Throws if a module handles a job of `sharedJobs` (in `@openresearcher/contracts`) that is not its own, or
  * with another input schema than the one there. Other areas start these jobs with `sharedJob()`,
  * which checks their input against that schema, so the owner must use exactly the same one.
  */
@@ -157,7 +157,7 @@ export function checkSharedJobs(modules: readonly FeatureModule[]): void {
       }
       if (h.input !== shared.input) {
         throw new Error(
-          `Job "${h.type}" in "${m.id}" must use its input schema from sharedJobs in @libre/contracts`,
+          `Job "${h.type}" in "${m.id}" must use its input schema from sharedJobs in @openresearcher/contracts`,
         )
       }
     }

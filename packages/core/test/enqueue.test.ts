@@ -7,8 +7,8 @@ import {
   type JobHandler,
   type JobId,
   sharedJob,
-} from '@libre/contracts'
-import { createFakePorts, fixtures } from '@libre/contracts/testing'
+} from '@openresearcher/contracts'
+import { createFakePorts, fixtures } from '@openresearcher/contracts/testing'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import {
@@ -59,7 +59,7 @@ function setup(
   writing: JobHandler<unknown>[] = [],
   extra: Partial<JobRunnerOptions> = {},
 ) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-enqueue-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-enqueue-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [])
   handles.push(project)

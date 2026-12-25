@@ -12,8 +12,8 @@ import type {
   Job,
   JobHandler,
   Settings,
-} from '@libre/contracts'
-import { coreJobs, openProject } from '@libre/core'
+} from '@openresearcher/contracts'
+import { coreJobs, openProject } from '@openresearcher/core'
 import { generateText, type LanguageModel, streamText } from 'ai'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
@@ -67,7 +67,7 @@ afterEach(async () => {
 })
 
 const tmpDir = () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre session ü-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher session ü-'))
   tmpDirs.push(dir)
   return dir
 }

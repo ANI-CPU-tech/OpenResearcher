@@ -19,7 +19,7 @@ describe.skipIf(process.platform === 'win32')('Python setup', () => {
   })
 
   function tmp(): string {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre python setup ü-'))
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher python setup ü-'))
     tmpDirs.push(dir)
     return dir
   }

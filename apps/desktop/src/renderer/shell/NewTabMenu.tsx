@@ -7,7 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   Tooltip,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { MessageSquare, Plus } from 'lucide-react'
 import { AreaIcon, appScreens, areaLinks } from './screens'
 

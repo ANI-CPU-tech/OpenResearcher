@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fixtures } from '@libre/contracts/testing'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createExperimentJob, createStartJob } from '../src/jobs/experiment'
 import type { SetupProposal } from '../src/protocol'
@@ -35,7 +35,7 @@ json.dump({'score': score}, open(os.environ['LR_METRICS'], 'w'))
 
 describe.runIf(process.env.LR_DOCKER_REAL === '1')('experiments in real Docker', () => {
   it('runs the baseline and one change, sandboxed, through the job runner', async () => {
-    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-exp-real-'))
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-exp-real-'))
     dirs.push(folder)
     fs.writeFileSync(path.join(folder, 'method.py'), METHOD.replace('SCORE', '0.5'))
     fs.writeFileSync(path.join(folder, 'eval.py'), EVAL)

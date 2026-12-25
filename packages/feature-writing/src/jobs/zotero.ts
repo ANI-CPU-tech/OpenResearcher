@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto'
-import { type ImportPapersJobInput, type JobHandler, type Paper, sharedJob } from '@libre/contracts'
+import {
+  type ImportPapersJobInput,
+  type JobHandler,
+  type Paper,
+  sharedJob,
+} from '@openresearcher/contracts'
 import { z } from 'zod'
 import { normalTitle } from '../checks/doi'
 import { citedPapers, loadManuscript } from '../db/manuscript'
@@ -91,7 +96,7 @@ export function toZotero(p: Paper): ZoteroItemData {
     date: p.year ? String(p.year) : '',
     abstractNote: p.abstract ?? '',
     url: p.doi ? `https://doi.org/${p.doi}` : p.arxivId ? `https://arxiv.org/abs/${p.arxivId}` : '',
-    extra: [p.pmid ? `PMID: ${p.pmid}` : '', 'Added by LibreResearcher'].filter(Boolean).join('\n'),
+    extra: [p.pmid ? `PMID: ${p.pmid}` : '', 'Added by OpenResearcher'].filter(Boolean).join('\n'),
   }
   if (!p.venue && p.arxivId) {
     return {

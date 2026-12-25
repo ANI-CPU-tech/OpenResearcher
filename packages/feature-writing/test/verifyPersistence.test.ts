@@ -7,8 +7,8 @@ import {
   type RunId,
   type SectionId,
   SectionIdSchema,
-} from '@libre/contracts'
-import { createFakePorts, fixtures } from '@libre/contracts/testing'
+} from '@openresearcher/contracts'
+import { createFakePorts, fixtures } from '@openresearcher/contracts/testing'
 import { eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { describe, expect, it } from 'vitest'

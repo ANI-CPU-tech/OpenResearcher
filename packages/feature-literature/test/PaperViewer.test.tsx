@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { LibreApi } from '@libre/contracts'
+import type { OpenResearcherApi } from '@openresearcher/contracts'
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -35,7 +35,7 @@ const PAPER = { id: 'pap_1', title: 'Graphs', year: 2024, authors: ['Ada'], sour
 
 describe('paper viewer', () => {
   it('shows the passage page and its highlight', async () => {
-    window.libre = {
+    window.openresearcher = {
       invoke: vi.fn(async (channel: string, arg?: unknown) => {
         if (channel === 'feature:call' && (arg as { name: string }).name === 'paper.get') {
           return { paper: PAPER, hasPdf: true }
@@ -55,7 +55,7 @@ describe('paper viewer', () => {
           }
         }
         return undefined
-      }) as unknown as LibreApi['invoke'],
+      }) as unknown as OpenResearcherApi['invoke'],
       on: () => () => {},
     }
 
@@ -74,13 +74,13 @@ describe('paper viewer', () => {
   })
 
   it('explains when no PDF is stored', async () => {
-    window.libre = {
+    window.openresearcher = {
       invoke: vi.fn(async (channel: string, arg?: unknown) => {
         if (channel === 'feature:call' && (arg as { name: string }).name === 'paper.get') {
           return { paper: { ...PAPER, abstract: 'We study graphs.' }, hasPdf: false }
         }
         return undefined
-      }) as unknown as LibreApi['invoke'],
+      }) as unknown as OpenResearcherApi['invoke'],
       on: () => () => {},
     }
 

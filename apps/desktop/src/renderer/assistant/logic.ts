@@ -1,5 +1,5 @@
-import type { Approval, Job, ModuleId } from '@libre/contracts'
-import type { ProgressEvent, PromptCommand, TaskState } from '@libre/ui'
+import type { Approval, Job, ModuleId } from '@openresearcher/contracts'
+import type { ProgressEvent, PromptCommand, TaskState } from '@openresearcher/ui'
 import { draftOf } from '../store'
 
 // The research assistant's rules, kept apart from the screen so they can be tested: what a typed

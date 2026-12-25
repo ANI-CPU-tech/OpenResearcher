@@ -6,7 +6,7 @@ import {
   RunIdSchema,
   SectionIdSchema,
   type ToolContext,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { type ToolSet, tool } from 'ai'
 import { z } from 'zod'
 import { evaluateClaim, verifyAndPersistClaim } from '../checks/verifyClaim'

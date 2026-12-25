@@ -1,5 +1,5 @@
-import type { Approval } from '@libre/contracts'
-import { ApprovalCard } from '@libre/ui'
+import type { Approval } from '@openresearcher/contracts'
+import { ApprovalCard } from '@openresearcher/ui'
 import { useState } from 'react'
 import { APPROVAL_TITLES } from './assistant/logic'
 

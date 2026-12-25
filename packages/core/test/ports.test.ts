@@ -1,5 +1,5 @@
-import { PORT_NAMES, PortUnavailableError, type RunsPort } from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
+import { PORT_NAMES, PortUnavailableError, type RunsPort } from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { describe, expect, it } from 'vitest'
 import { wirePorts } from '../src/index'
 

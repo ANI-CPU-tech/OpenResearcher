@@ -5,7 +5,7 @@ import {
   type Paper,
   PaperIdSchema,
   type Passage,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { generateText, Output } from 'ai'
 import { z } from 'zod'
 import { evidencePassages, evidencePrompt } from '../agents/evidence'

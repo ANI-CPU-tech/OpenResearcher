@@ -2,7 +2,7 @@ import {
   type ImportPapersJobInput,
   ImportPapersJobInputSchema,
   type JobHandler,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { savePapers } from '../db/papers'
 
 /**

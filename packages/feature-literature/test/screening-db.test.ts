@@ -1,4 +1,4 @@
-import type { EvidenceCell, PassageId, ScreeningDecision } from '@libre/contracts'
+import type { EvidenceCell, PassageId, ScreeningDecision } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import {
   listDecidedPapers,

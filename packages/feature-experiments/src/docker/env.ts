@@ -1,13 +1,13 @@
 import { createHash } from 'node:crypto'
 import path from 'node:path'
-import { withLock } from '@libre/core'
+import { withLock } from '@openresearcher/core'
 import { z } from 'zod'
 import { type Docker, tail } from './cli'
 import { IMAGE_REF } from './image'
 import { dockerFailed, exitReason, runContainer } from './sandbox'
 
 /** uv's download cache, shared by every environment, so a package is downloaded once. */
-export const UV_CACHE_VOLUME = 'libre-exp-uv-cache'
+export const UV_CACHE_VOLUME = 'openresearcher-exp-uv-cache'
 
 export interface EnvSpec {
   /** An exact Python version, such as `3.12.16`. */
@@ -26,7 +26,7 @@ export function envHash(spec: EnvSpec): string {
   return createHash('sha256').update(key).digest('hex')
 }
 
-export const envVolume = (hash: string) => `libre-exp-env-${hash.slice(0, 32)}`
+export const envVolume = (hash: string) => `openresearcher-exp-env-${hash.slice(0, 32)}`
 
 /**
  * Runs as a fixed script; every value comes in through the environment, never through the script's

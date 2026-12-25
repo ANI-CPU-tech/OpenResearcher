@@ -1,4 +1,4 @@
-import { Icon, PageHeader, StatTile, useFeatureCall } from '@libre/ui'
+import { Icon, PageHeader, StatTile, useFeatureCall } from '@openresearcher/ui'
 import type { ComponentType, SVGProps } from 'react'
 import { Link } from 'react-router'
 import type { LiteratureOverview } from '../types'

@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import type { FeatureModule, QueryContext, QueryHandler } from '@libre/contracts'
-import { createFakePorts } from '@libre/contracts/testing'
+import type { FeatureModule, QueryContext, QueryHandler } from '@openresearcher/contracts'
+import { createFakePorts } from '@openresearcher/contracts/testing'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import {
@@ -46,7 +46,7 @@ afterEach(() => {
 type Queries = Record<string, QueryHandler<any>>
 
 function setup(queries: Queries, extra: Partial<QueryRunnerOptions> = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-queries-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-queries-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [])
   handles.push(project)
