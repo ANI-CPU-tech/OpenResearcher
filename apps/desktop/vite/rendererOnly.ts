@@ -1,7 +1,13 @@
 import { isBuiltin } from 'node:module'
 import type { Plugin } from 'vite'
 
-const FORBIDDEN = ['@libre/core', 'better-sqlite3', 'drizzle-orm', 'sqlite-vec', 'electron']
+const FORBIDDEN = [
+  '@openresearcher/core',
+  'better-sqlite3',
+  'drizzle-orm',
+  'sqlite-vec',
+  'electron',
+]
 
 const packageName = (source: string) =>
   source
@@ -12,7 +18,7 @@ const packageName = (source: string) =>
 /** Fails the renderer build when anything in it imports code that needs Node or the database. */
 export function rendererOnly(): Plugin {
   return {
-    name: 'libre:renderer-only',
+    name: 'openresearcher:renderer-only',
     enforce: 'pre',
     apply: 'build',
     async resolveId(source, importer) {

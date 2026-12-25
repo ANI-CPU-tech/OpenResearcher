@@ -7,8 +7,8 @@ import {
   type JobHandler,
   type Paper,
   type PassageId,
-} from '@libre/contracts'
-import { assembleContext, describeModelError, isProviderShapeError } from '@libre/core'
+} from '@openresearcher/contracts'
+import { assembleContext, describeModelError, isProviderShapeError } from '@openresearcher/core'
 import { generateText, NoObjectGeneratedError, Output } from 'ai'
 import { z } from 'zod'
 import { type DebateRole, type Debater, DebaterSchema, debatePrompt } from '../agents/prompts'

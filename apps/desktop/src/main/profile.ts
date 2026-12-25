@@ -3,5 +3,5 @@
  * `pnpm dev` never touches a researcher's real settings and keys, or waits for the installed app.
  */
 export function appName(packaged: boolean): string {
-  return packaged ? 'LibreResearcher' : 'LibreResearcher Dev'
+  return packaged ? 'OpenResearcher' : 'OpenResearcher Dev'
 }

@@ -2,7 +2,7 @@ import dockerfile from '../../image/Dockerfile?raw'
 import imageVersion from '../../image/VERSION?raw'
 import { type Docker, tail } from './cli'
 
-export const IMAGE_NAME = 'ghcr.io/logizel/libreresearcher-experiment'
+export const IMAGE_NAME = 'ghcr.io/ani-cpu-tech/openresearcher-experiment'
 export const IMAGE_VERSION = imageVersion.trim()
 export const IMAGE_REF = `${IMAGE_NAME}:${IMAGE_VERSION}`
 export const DOCKERFILE = dockerfile

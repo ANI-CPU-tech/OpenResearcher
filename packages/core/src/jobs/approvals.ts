@@ -7,7 +7,7 @@ import {
   type ApprovalResponse,
   type JobId,
   newId,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { and, eq, sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { coreApprovals } from '../db/schema'

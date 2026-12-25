@@ -1,4 +1,4 @@
-import type { FeatureModule } from '@libre/contracts'
+import type { FeatureModule } from '@openresearcher/contracts'
 import { chatJob } from './jobs/chat'
 import { createEvidenceJob, type EvidenceDeps } from './jobs/evidence'
 import { importPapersJob } from './jobs/importPapers'
@@ -9,7 +9,7 @@ import { createScreenJob, type ScreeningDeps } from './jobs/screen'
 import { createPorts } from './ports'
 import { literatureQueries } from './queries'
 
-// Worker entry: runs in the background Node process. May use `@libre/core` and the database.
+// Worker entry: runs in the background Node process. May use `@openresearcher/core` and the database.
 
 export interface LiteratureModuleDeps {
   /** Tests pass fake source clients here; the app uses the real ones. */

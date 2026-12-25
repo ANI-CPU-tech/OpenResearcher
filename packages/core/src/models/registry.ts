@@ -8,7 +8,7 @@ import type {
   ModelRef,
   ModelRegistry,
   ProviderConfig,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import {
   extractJsonMiddleware,
   generateText,

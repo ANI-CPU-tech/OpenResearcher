@@ -1,4 +1,4 @@
-import { PlannerOutputSchema } from '@libre/contracts'
+import { PlannerOutputSchema } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { savePlan } from '../src/db/plans'
 import type { SourcePaper } from '../src/sources/types'

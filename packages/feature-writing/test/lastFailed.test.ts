@@ -1,4 +1,4 @@
-import type { Job } from '@libre/contracts'
+import type { Job } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { lastFailed } from '../src/screens/lastFailed'
 

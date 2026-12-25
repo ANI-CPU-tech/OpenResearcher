@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { type GapId, GapIdSchema } from '@libre/contracts'
+import { type GapId, GapIdSchema } from '@openresearcher/contracts'
 
 /**
  * A gap id that is the same every time for the same seed, such as `<jobId>:3`. A handler runs again

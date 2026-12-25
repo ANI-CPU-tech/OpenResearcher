@@ -1,4 +1,4 @@
-import type { PassageId } from '@libre/contracts'
+import type { PassageId } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { resolveCited } from '../src/jobs/chat'
 

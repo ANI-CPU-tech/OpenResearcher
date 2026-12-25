@@ -6,8 +6,8 @@ import {
   type PassageId,
   type Ports,
   paperTitleKey,
-} from '@libre/contracts'
-import { coreProject } from '@libre/core'
+} from '@openresearcher/contracts'
+import { coreProject } from '@openresearcher/core'
 import { asc, desc, eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { docText } from '../doc'

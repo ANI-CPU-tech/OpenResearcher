@@ -1,4 +1,4 @@
-import type { Job } from '@libre/contracts'
+import type { Job } from '@openresearcher/contracts'
 
 /**
  * The newest job of a type, if it failed. Jobs come oldest first, so an older failure stays in the

@@ -6,7 +6,7 @@ import {
   paperDedupKey,
   paperTitleKey,
   type SourceId,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { asc, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import type { SourcePaper } from '../sources/types'

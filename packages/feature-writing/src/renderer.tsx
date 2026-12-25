@@ -1,10 +1,10 @@
-import type { FeatureUI } from '@libre/contracts'
+import type { FeatureUI } from '@openresearcher/contracts'
 import { ActOnPoints, SignOff } from './approvals/WritingApprovals'
 import { Home } from './screens/Home'
 import { Reviews } from './screens/Reviews'
 import { Submission } from './screens/Submission'
 
-// Renderer entry: runs in the browser page. Never import Node modules, `@libre/core`,
+// Renderer entry: runs in the browser page. Never import Node modules, `@openresearcher/core`,
 // `better-sqlite3` or drizzle from here or from anything it imports (test/renderer-safety.test.ts
 // enforces this).
 export const writingUI: FeatureUI = {

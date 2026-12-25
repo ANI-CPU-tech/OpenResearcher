@@ -1,4 +1,4 @@
-import type { ArgumentMap, DebateArgument } from '@libre/contracts'
+import type { ArgumentMap, DebateArgument } from '@openresearcher/contracts'
 import type { IdeasOverview } from '../types'
 import { Evidence } from './Evidence'
 

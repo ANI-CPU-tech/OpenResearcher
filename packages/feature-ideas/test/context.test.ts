@@ -1,5 +1,5 @@
-import type { EvidenceCell, Passage, PassageId } from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
+import type { EvidenceCell, Passage, PassageId } from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { describe, expect, it } from 'vitest'
 import { evidenceContext } from '../src/jobs/context'
 

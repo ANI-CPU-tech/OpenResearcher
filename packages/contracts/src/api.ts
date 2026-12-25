@@ -1,7 +1,7 @@
 import type { IpcEvents, IpcInvoke } from './ipc'
 
-/** What the preload puts on `window.libre`. Screens normally use the helpers in `@libre/ui`. */
-export interface LibreApi {
+/** What the preload puts on `window.openresearcher`. Screens normally use the helpers in `@openresearcher/ui`. */
+export interface OpenResearcherApi {
   invoke<K extends keyof IpcInvoke>(
     channel: K,
     ...args: Parameters<IpcInvoke[K]>

@@ -1,5 +1,5 @@
 {
-  "name": "libreresearcher",
+  "name": "openresearcher",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
   "scripts": {
     "prepare": "lefthook install",
     "postinstall": "electron-rebuild -o better-sqlite3 -m packages/core",
-    "dev": "pnpm --filter @libre/desktop dev",
+    "dev": "pnpm --filter @openresearcher/desktop dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "biome check . && node scripts/check-boundaries.mjs",

@@ -6,8 +6,8 @@ import {
   newId,
   SectionIdSchema,
   SectionVersionSchema,
-} from '@libre/contracts'
-import { fixtures } from '@libre/contracts/testing'
+} from '@openresearcher/contracts'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { eq } from 'drizzle-orm'
 import { describe, expect, it } from 'vitest'
 import { wr_CheckResults, wr_Claims, wr_Sections, wr_SectionVersions } from '../src/db/schema'

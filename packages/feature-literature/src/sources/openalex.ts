@@ -1,4 +1,4 @@
-import type { Paper, SourceId } from '@libre/contracts'
+import type { Paper, SourceId } from '@openresearcher/contracts'
 import { reconstructAbstract } from './abstract'
 import type {
   CitationResult,

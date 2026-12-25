@@ -1,5 +1,5 @@
-import type { Passage } from '@libre/contracts'
-import { Badge, Button, Card, Icon, LoadingState, useFeatureCall } from '@libre/ui'
+import type { Passage } from '@openresearcher/contracts'
+import { Badge, Button, Card, Icon, LoadingState, useFeatureCall } from '@openresearcher/ui'
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist'
 import * as pdfjs from 'pdfjs-dist'
 import { useEffect, useRef, useState } from 'react'

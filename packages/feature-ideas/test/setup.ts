@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import type { ModelRegistry } from '@libre/contracts'
-import { createFakePorts } from '@libre/contracts/testing'
+import type { ModelRegistry } from '@openresearcher/contracts'
+import { createFakePorts } from '@openresearcher/contracts/testing'
 import {
   coreMigrationsFolder,
   createBaseContext,
@@ -12,7 +12,7 @@ import {
   openProject,
   type ProjectHandle,
   type RunnerEvent,
-} from '@libre/core'
+} from '@openresearcher/core'
 import { afterEach } from 'vitest'
 import { migrationsFolder } from '../src/migrations'
 import { ideasModule } from '../src/worker'
@@ -48,7 +48,7 @@ afterEach(() => {
 
 /** A new project in a temporary folder, with this module's jobs and queries ready to run. */
 export function setup(opts: { models?: ModelRegistry } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-ideas-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-ideas-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [
     { id: 'core', migrationsFolder: coreMigrationsFolder },

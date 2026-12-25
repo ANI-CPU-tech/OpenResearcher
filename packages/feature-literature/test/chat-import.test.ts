@@ -1,4 +1,4 @@
-import { fixtures } from '@libre/contracts/testing'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { describe, expect, it } from 'vitest'
 import { savePapers } from '../src/db/papers'
 import { createLiteratureModule } from '../src/worker'

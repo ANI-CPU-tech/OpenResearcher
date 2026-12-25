@@ -1,4 +1,4 @@
-import type { PaperId, Passage, PassageHit, PassageId } from '@libre/contracts'
+import type { PaperId, Passage, PassageHit, PassageId } from '@openresearcher/contracts'
 import { inArray, sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { passageFromRow } from '../db/passages'

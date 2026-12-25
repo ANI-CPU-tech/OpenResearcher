@@ -1,4 +1,4 @@
-import type { PlannerInput, PlannerOutput, ResearchBrief } from '@libre/contracts'
+import type { PlannerInput, PlannerOutput, ResearchBrief } from '@openresearcher/contracts'
 import { desc, eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { lit_Plans } from './schema'

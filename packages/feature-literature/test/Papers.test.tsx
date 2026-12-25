@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { LibreApi } from '@libre/contracts'
+import type { OpenResearcherApi } from '@openresearcher/contracts'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -7,11 +7,11 @@ import { Papers } from '../src/screens/Papers'
 
 function fakeApp(answer: (channel: string, arg: unknown) => unknown) {
   const calls: unknown[][] = []
-  window.libre = {
+  window.openresearcher = {
     invoke: vi.fn(async (channel: string, arg?: unknown) => {
       calls.push([channel, arg])
       return answer(channel, arg)
-    }) as unknown as LibreApi['invoke'],
+    }) as unknown as OpenResearcherApi['invoke'],
     on: () => () => {},
   }
   return { calls }

@@ -1,4 +1,4 @@
-import type { QueryHandler } from '@libre/contracts'
+import type { QueryHandler } from '@openresearcher/contracts'
 import { desc, eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { loadManuscript, loadVenue, projectInfo, saveVenue } from '../db/manuscript'

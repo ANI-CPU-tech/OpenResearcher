@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import fsp from 'node:fs/promises'
 import path from 'node:path'
-import { parsePackageSpecs } from '@libre/core'
+import { parsePackageSpecs } from '@openresearcher/core'
 import { type DataFile, MAX_SCRIPT_BYTES } from './protocol'
 
 /** A dataset larger than this is refused: it is copied into the project folder. */

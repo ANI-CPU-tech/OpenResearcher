@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { Approval, ApprovalId, JobId, LibreApi } from '@libre/contracts'
+import type { Approval, ApprovalId, JobId, OpenResearcherApi } from '@openresearcher/contracts'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ChooseGap, readGapPayload } from '../src/approvals/ChooseGap'
@@ -31,10 +31,10 @@ const payload = {
 }
 
 function fakeApp() {
-  window.libre = {
+  window.openresearcher = {
     invoke: vi.fn(async () => ({ gaps: [], debates: [], chosenGapId: null, passages: {} })),
     on: () => () => {},
-  } as unknown as LibreApi
+  } as unknown as OpenResearcherApi
 }
 
 describe('ChooseGap', () => {

@@ -1,5 +1,5 @@
 import path from 'node:path'
-import type { ModuleId } from '@libre/contracts'
+import type { ModuleId } from '@openresearcher/contracts'
 
 export type MigrationResolver = (id: ModuleId | 'core') => string
 

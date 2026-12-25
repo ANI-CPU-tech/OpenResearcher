@@ -1,5 +1,5 @@
-import type { JobContext, Passage, PassageId } from '@libre/contracts'
-import { assembleContext } from '@libre/core'
+import type { JobContext, Passage, PassageId } from '@openresearcher/contracts'
+import { assembleContext } from '@openresearcher/core'
 import { readableCitations, shortCite } from '../cite'
 
 /** At most this many passages go into one prompt, so a large table still fits a model. */

@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto'
-import { type ClaimId, ClaimIdSchema, type SectionId, SectionIdSchema } from '@libre/contracts'
+import {
+  type ClaimId,
+  ClaimIdSchema,
+  type SectionId,
+  SectionIdSchema,
+} from '@openresearcher/contracts'
 
 function stableUuid(seed: string): string {
   const h = createHash('sha256').update(seed).digest('hex')

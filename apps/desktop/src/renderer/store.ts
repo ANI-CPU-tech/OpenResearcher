@@ -1,5 +1,5 @@
-import type { Approval, Job, Project } from '@libre/contracts'
-import type { ProgressEvent } from '@libre/ui'
+import type { Approval, Job, Project } from '@openresearcher/contracts'
+import type { ProgressEvent } from '@openresearcher/ui'
 
 const MAX_PROGRESS = 500
 

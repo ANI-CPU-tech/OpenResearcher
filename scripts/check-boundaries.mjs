@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const FEATURE_PREFIX = 'feature-'
-const SCOPED_FEATURE_PREFIX = `@libre/${FEATURE_PREFIX}`
+const SCOPED_FEATURE_PREFIX = `@openresearcher/${FEATURE_PREFIX}`
 const DEP_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']
 const SOURCE_FILE = /\.(ts|tsx)$/
 const IMPORT_SPECIFIER =

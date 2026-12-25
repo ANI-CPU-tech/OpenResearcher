@@ -7,7 +7,7 @@ import type {
   SearchQuery,
   SourceId,
   SubQuestion,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import {
   index,
   integer,

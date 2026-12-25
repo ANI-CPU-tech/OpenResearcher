@@ -6,7 +6,7 @@ import type {
   PassageId,
   ScreeningDecision,
   SearchLogEntry,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 
 // Shapes shared by the worker's queries and the screens. Browser-safe: types only.
 

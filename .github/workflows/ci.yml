@@ -77,4 +77,4 @@ jobs:
 
       - name: End-to-end
         if: runner.os == 'Linux'
-        run: xvfb-run -a pnpm --filter @libre/desktop e2e
+        run: xvfb-run -a pnpm --filter @openresearcher/desktop e2e

@@ -1,5 +1,5 @@
 {
-  "name": "@libre/feature-ideas",
+  "name": "@openresearcher/feature-ideas",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,9 +13,9 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
-    "@libre/contracts": "workspace:*",
-    "@libre/core": "workspace:*",
-    "@libre/ui": "workspace:*",
+    "@openresearcher/contracts": "workspace:*",
+    "@openresearcher/core": "workspace:*",
+    "@openresearcher/ui": "workspace:*",
     "ai": "catalog:",
     "drizzle-orm": "catalog:",
     "react": "catalog:",

@@ -1,4 +1,4 @@
-import type { BaseContext, Ports } from '@libre/contracts'
+import type { BaseContext, Ports } from '@openresearcher/contracts'
 import { asc } from 'drizzle-orm'
 import { listStoredPapers, getPaper as readPaper } from './db/papers'
 import { getPassage, listVisiblePassages } from './db/passages'

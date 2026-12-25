@@ -1,5 +1,5 @@
-import type { Claim, JobStatus, Paper, Passage, Run } from '@libre/contracts'
-import { Button } from '@libre/ui'
+import type { Claim, JobStatus, Paper, Passage, Run } from '@openresearcher/contracts'
+import { Button } from '@openresearcher/ui'
 import { EditorContent, type JSONContent, useEditor, useEditorState } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { useEffect, useMemo, useRef } from 'react'

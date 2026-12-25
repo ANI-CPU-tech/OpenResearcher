@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { LibreApi } from '@libre/contracts'
+import type { OpenResearcherApi } from '@openresearcher/contracts'
 import { cleanup, fireEvent, render as rtlRender, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -34,7 +34,10 @@ function installFakeApi(docker: DockerStatus, setups: SetupSummary[] = []) {
     if (!(name in answers)) throw new Error(`Unexpected query ${name}`)
     return answers[name]
   })
-  window.libre = { invoke: invoke as unknown as LibreApi['invoke'], on: () => () => {} }
+  window.openresearcher = {
+    invoke: invoke as unknown as OpenResearcherApi['invoke'],
+    on: () => () => {},
+  }
 }
 
 const ready: DockerStatus = {

@@ -10,7 +10,7 @@ import { invoker, launchApp, runJob } from './helpers'
 // check on a real passage. It is slow (Docling installs on the first PDF) and needs the network, so
 // it runs only when a key is given:
 //
-//   LR_E2E_KEY=…  LR_E2E_MODEL=…  LR_E2E_BASE_URL=https://…/v1  pnpm --filter @libre/desktop e2e real
+//   LR_E2E_KEY=…  LR_E2E_MODEL=…  LR_E2E_BASE_URL=https://…/v1  pnpm --filter @openresearcher/desktop e2e real
 //
 // LR_E2E_PROVIDER is the provider type (default `openai-compatible`; `openai`, `anthropic` and
 // `google` need no LR_E2E_BASE_URL). LR_E2E_MODEL_2 is a second model of another family on the same
@@ -54,7 +54,7 @@ test.skip(
 test('a real model takes a new project through literature to a checked claim', async () => {
   if (!KINDS.includes(kind)) throw new Error(`LR_E2E_PROVIDER must be one of ${KINDS.join(', ')}`)
   test.setTimeout(120 * MINUTE)
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'libre e2e real ü-'))
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher e2e real ü-'))
   const profileDir = path.join(tmp, 'profile')
   const projectDir = path.join(tmp, 'project')
   const { app, page } = await launchApp({ profileDir, env: { LR_TEST_MODULE: '1' } })

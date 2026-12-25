@@ -1,4 +1,4 @@
-import type { ProviderConfig } from '@libre/contracts'
+import type { ProviderConfig } from '@openresearcher/contracts'
 
 /** The provider types the app can call, with the model family each one usually serves. */
 export const PROVIDER_KINDS: { id: ProviderConfig['kind']; label: string; family: string }[] = [

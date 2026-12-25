@@ -1,6 +1,6 @@
-# LibreResearcher
+# OpenResearcher
 
-LibreResearcher is an open-source desktop app that will help a researcher go from a topic to a submission-ready paper. Eight AI agents plan the search, read papers, find gaps, run experiments, draft the text and review it. Every project is one folder on your computer. Papers are processed on your machine, every claim in the paper links to the passage that supports it, and a set of checks makes sure nothing is made up. You bring your own API keys.
+OpenResearcher is an open-source desktop app that will help a researcher go from a topic to a submission-ready paper. Eight AI agents plan the search, read papers, find gaps, run experiments, draft the text and review it. Every project is one folder on your computer. Papers are processed on your machine, every claim in the paper links to the passage that supports it, and a set of checks makes sure nothing is made up. You bring your own API keys.
 
 **Status: early development.** The app opens, runs background jobs, stores keys and asks for approvals. The research features themselves are being built. See [docs/architecture.md](docs/architecture.md) for the full design and what exists so far.
 
@@ -19,7 +19,7 @@ Check your setup with `pnpm lint && pnpm typecheck && pnpm test`.
 
 | Read | To learn |
 |---|---|
-| [docs/architecture.md](docs/architecture.md) | What the app does and how it is built (a text copy of [the requirements PDF](docs/LibreResearcher.pdf)) |
+| [docs/architecture.md](docs/architecture.md) | What the app does and how it is built (a text copy of [the requirements PDF](docs/OpenResearcher.pdf)) |
 | [docs/experiments.md](docs/experiments.md) | The experiment folder format, the sandbox and the image |
 | [CLAUDE.md](CLAUDE.md) | Rules for working in this repo: areas, jobs, queries, contracts, migrations |
 

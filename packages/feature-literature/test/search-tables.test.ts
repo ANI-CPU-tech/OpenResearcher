@@ -1,4 +1,4 @@
-import { newId, type PaperId, type PassageId } from '@libre/contracts'
+import { newId, type PaperId, type PassageId } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { lit_Passages } from '../src/db/schema'
 import { setup } from './setup'

@@ -1,4 +1,4 @@
-import type { Approval, Job, JobId, Project } from '@libre/contracts'
+import type { Approval, Job, JobId, Project } from '@openresearcher/contracts'
 import {
   type ProgressEvent,
   SidebarBody,
@@ -9,7 +9,7 @@ import {
   SidebarSection,
   type Status,
   StatusDot,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import type { MouseEvent, ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { ProjectSwitcher } from './ProjectSwitcher'

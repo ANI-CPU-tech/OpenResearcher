@@ -1,4 +1,4 @@
-import { Button } from '@libre/ui'
+import { Button } from '@openresearcher/ui'
 import { FolderOpen, MessageSquare } from 'lucide-react'
 import { useState } from 'react'
 import { ErrorNote } from '../ErrorNote'
@@ -31,7 +31,7 @@ export function NoProject({
       if (dir === null) return
       setBusy(true)
       try {
-        await window.libre.invoke('project:open', { dir })
+        await window.openresearcher.invoke('project:open', { dir })
         await onOpened()
       } finally {
         setBusy(false)
@@ -63,7 +63,7 @@ export function NoProject({
           disabled={busy}
           onClick={() =>
             run(async () => {
-              const dir = await window.libre.invoke('project:pickDir')
+              const dir = await window.openresearcher.invoke('project:pickDir')
               if (dir !== null) await open(dir)
             })
           }

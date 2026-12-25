@@ -1,4 +1,4 @@
-import type { Project } from '@libre/contracts'
+import type { Project } from '@openresearcher/contracts'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -6,7 +6,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { Check, ChevronsUpDown, FolderOpen, FolderPlus, List } from 'lucide-react'
 import { useState } from 'react'
 import { useRecentProjects } from '../useRecentProjects'
@@ -26,7 +26,7 @@ export function ProjectSwitcher({
 
   const open = async (dir: string) => {
     try {
-      await window.libre.invoke('project:open', { dir })
+      await window.openresearcher.invoke('project:open', { dir })
     } catch {
       // The Projects screen shows why a project did not open.
       openScreen('/projects')
@@ -36,7 +36,7 @@ export function ProjectSwitcher({
   }
 
   const pick = async () => {
-    const dir = await window.libre.invoke('project:pickDir')
+    const dir = await window.openresearcher.invoke('project:pickDir')
     if (dir !== null) await open(dir)
   }
 

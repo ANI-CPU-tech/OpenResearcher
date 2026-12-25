@@ -1,5 +1,5 @@
-import type { ApprovalViewProps } from '@libre/contracts'
-import { Button, cn, ValuePill } from '@libre/ui'
+import type { ApprovalViewProps } from '@openresearcher/contracts'
+import { Button, cn, ValuePill } from '@openresearcher/ui'
 import { useState } from 'react'
 
 const SEND_LABEL = {

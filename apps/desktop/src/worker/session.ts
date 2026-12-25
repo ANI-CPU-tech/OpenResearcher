@@ -13,7 +13,7 @@ import {
   type SecretId,
   SecretIdSchema,
   type Settings,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import {
   type AppHost,
   coreProject,
@@ -31,7 +31,7 @@ import {
   type RunnerEvent,
   redactModel,
   wirePorts,
-} from '@libre/core'
+} from '@openresearcher/core'
 import { checkProjectFolder } from '../shared/projectFolder'
 import type { WorkerArg, WorkerChannel, WorkerResult } from '../shared/protocol'
 import { fetchKeys } from './keys'

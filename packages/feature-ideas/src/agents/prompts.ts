@@ -1,4 +1,4 @@
-import { GapSchema } from '@libre/contracts'
+import { GapSchema } from '@openresearcher/contracts'
 import { z } from 'zod'
 
 /** What one gap-finder model proposes. Ids and proposers are added by the job, not the model. */

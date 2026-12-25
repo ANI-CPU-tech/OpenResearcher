@@ -5,7 +5,7 @@ import {
   type Settings,
   SettingsSchema,
   sharedJob,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createProject,
@@ -184,7 +184,7 @@ describe('withFirstModel', () => {
 
 describe('createProject', () => {
   const invoke = vi.fn()
-  vi.stubGlobal('window', { libre: { invoke } })
+  vi.stubGlobal('window', { openresearcher: { invoke } })
   afterEach(() => invoke.mockReset())
 
   const req = {

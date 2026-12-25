@@ -1,9 +1,9 @@
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
-import { baseEnv } from '@libre/core'
+import { baseEnv } from '@openresearcher/core'
 
 export interface ExecOptions {
-  /** Added to the cleaned environment of `@libre/core`'s `baseEnv`. */
+  /** Added to the cleaned environment of `@openresearcher/core`'s `baseEnv`. */
   env?: Record<string, string>
   /** Written to the program's standard input, which is then closed. */
   stdin?: string

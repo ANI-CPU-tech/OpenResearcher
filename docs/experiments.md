@@ -79,7 +79,7 @@ The Experiments screen checks Docker first.
 
 ## The image
 
-Every container uses `ghcr.io/logizel/libreresearcher-experiment:<VERSION>`, built from `packages/feature-experiments/image/Dockerfile`. It holds only uv and two system libraries. If the app cannot pull it, it builds the same Dockerfile locally.
+Every container uses `ghcr.io/ani-cpu-tech/openresearcher-experiment:<VERSION>`, built from `packages/feature-experiments/image/Dockerfile`. It holds only uv and two system libraries. If the app cannot pull it, it builds the same Dockerfile locally.
 
 `.github/workflows/experiment-image.yml` publishes it for amd64 and arm64 when the `image/` folder changes on `main`. It refuses to replace a published version, so **raise `image/VERSION` with every change to the Dockerfile**. After the first publish, an owner of the GitHub organization must set the package to public once (Package settings, Change visibility), or the app cannot pull it without logging in.
 

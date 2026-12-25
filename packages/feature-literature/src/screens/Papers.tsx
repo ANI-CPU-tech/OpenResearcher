@@ -1,5 +1,5 @@
-import type { Job, SearchLogEntry } from '@libre/contracts'
-import { SOURCE_LABELS } from '@libre/contracts'
+import type { Job, SearchLogEntry } from '@openresearcher/contracts'
+import { SOURCE_LABELS } from '@openresearcher/contracts'
 import {
   Alert,
   Button,
@@ -18,7 +18,7 @@ import {
   useFeatureCall,
   useJobProgress,
   useJobs,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import type { PaperListAnswer, PaperListRow } from '../types'

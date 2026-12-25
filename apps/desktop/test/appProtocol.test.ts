@@ -23,7 +23,7 @@ afterEach(() => {
 })
 
 function setup() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'libre page ü-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher page ü-'))
   tmpDirs.push(root)
   const pages = path.join(root, 'renderer')
   fs.mkdirSync(path.join(pages, 'assets'), { recursive: true })
@@ -49,7 +49,7 @@ describe('the app protocol', () => {
     expect(page.status).toBe(200)
     expect(await page.text()).toBe('<title>app</title>')
     const type = async (file: string) =>
-      (await get(`app://libre/assets/${file}`)).headers.get('content-type')
+      (await get(`app://openresearcher/assets/${file}`)).headers.get('content-type')
     expect(await type('a.js')).toMatch(/javascript/)
     expect(await type('a.mjs')).toMatch(/javascript/)
     expect(await type('a.css')).toMatch(/text\/css/)
@@ -60,20 +60,20 @@ describe('the app protocol', () => {
   })
 
   it.each([
-    'app://libre/../private.txt',
-    'app://libre/%2e%2e/private.txt',
-    'app://libre/..%2fprivate.txt',
-    'app://libre/..%5cprivate.txt',
-    'app://libre/assets/..%2f..%2fprivate.txt',
-    'app://libre/../renderer-2/private.txt',
-    'app://libre/..%2frenderer-2%2fprivate.txt',
-    'app://libre//etc/hostname',
-    'app://libre/%2fetc%2fhostname',
-    'app://libre/a%00.js',
-    'app://libre/%E0%A4%A',
-    'app://libre/',
-    'app://libre/assets',
-    'app://libre/none.js',
+    'app://openresearcher/../private.txt',
+    'app://openresearcher/%2e%2e/private.txt',
+    'app://openresearcher/..%2fprivate.txt',
+    'app://openresearcher/..%5cprivate.txt',
+    'app://openresearcher/assets/..%2f..%2fprivate.txt',
+    'app://openresearcher/../renderer-2/private.txt',
+    'app://openresearcher/..%2frenderer-2%2fprivate.txt',
+    'app://openresearcher//etc/hostname',
+    'app://openresearcher/%2fetc%2fhostname',
+    'app://openresearcher/a%00.js',
+    'app://openresearcher/%E0%A4%A',
+    'app://openresearcher/',
+    'app://openresearcher/assets',
+    'app://openresearcher/none.js',
     'app://other/index.html',
   ])('answers 404 to %s', async (url) => {
     const { get } = setup()
@@ -85,7 +85,7 @@ describe('the app protocol', () => {
   it('does not follow a link out of the folder', async () => {
     const { get, root, pages } = setup()
     fs.symlinkSync(path.join(root, 'private.txt'), path.join(pages, 'link.txt'))
-    expect((await get('app://libre/link.txt')).status).toBe(404)
+    expect((await get('app://openresearcher/link.txt')).status).toBe(404)
   })
 
   it('only answers GET', async () => {

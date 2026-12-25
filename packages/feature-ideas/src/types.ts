@@ -1,4 +1,4 @@
-import type { ArgumentMap, GapId, ModelRef, PaperId, PassageId } from '@libre/contracts'
+import type { ArgumentMap, GapId, ModelRef, PaperId, PassageId } from '@openresearcher/contracts'
 
 // Shapes shared by the worker's queries and the screens. Browser-safe: types only.
 

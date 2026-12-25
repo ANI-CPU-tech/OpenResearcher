@@ -1,4 +1,4 @@
-import type { SettingHelp } from '@libre/contracts'
+import type { SettingHelp } from '@openresearcher/contracts'
 
 /** Where to get a key, or what a setting is for. The link opens in the researcher's browser. */
 export function HelpNote({ help }: { help: SettingHelp }) {

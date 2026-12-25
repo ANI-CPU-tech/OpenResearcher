@@ -8,7 +8,7 @@ import {
   type QueryHandler,
   type ScreeningDecision,
   type SearchLogEntry,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { asc, desc, eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { paperFromRow, setPaperIncluded } from './db/papers'

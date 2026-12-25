@@ -15,7 +15,7 @@ import {
 //   LR_PYTHON_REAL=1 pnpm test packages/core/test/python.real.test.ts
 // Run it after changing the pins in src/python/release.ts, on each system you can.
 describe.runIf(process.env.LR_PYTHON_REAL === '1')('real Python setup', () => {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre python real ü-'))
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher python real ü-'))
   afterAll(() => fs.rmSync(dataDir, { recursive: true, force: true }))
 
   it(

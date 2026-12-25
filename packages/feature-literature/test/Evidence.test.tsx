@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
-import type { LibreApi } from '@libre/contracts'
+import type { OpenResearcherApi } from '@openresearcher/contracts'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Evidence } from '../src/screens/Evidence'
 
 function fakeApp(answer: (channel: string, arg: unknown) => unknown) {
-  window.libre = {
+  window.openresearcher = {
     invoke: vi.fn(async (channel: string, arg?: unknown) =>
       channel === 'jobs:list' ? [] : answer(channel, arg),
-    ) as unknown as LibreApi['invoke'],
+    ) as unknown as OpenResearcherApi['invoke'],
     on: () => () => {},
   }
 }
@@ -85,7 +85,7 @@ describe('evidence screen', () => {
 
   it('confirms a suggested cell and starts the evidence agent for papers without cells', async () => {
     const calls: unknown[][] = []
-    window.libre = {
+    window.openresearcher = {
       invoke: vi.fn(async (channel: string, arg?: unknown) => {
         calls.push([channel, arg])
         if (channel === 'jobs:list') return []
@@ -111,7 +111,7 @@ describe('evidence screen', () => {
           }
         }
         return undefined
-      }) as unknown as LibreApi['invoke'],
+      }) as unknown as OpenResearcherApi['invoke'],
       on: () => () => {},
     }
 

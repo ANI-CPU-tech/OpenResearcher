@@ -1,4 +1,4 @@
-import type { IpcEvents, IpcInvoke, Settings } from '@libre/contracts'
+import type { IpcEvents, IpcInvoke, Settings } from '@openresearcher/contracts'
 
 // Messages between main and the worker, over a private port the renderer cannot reach.
 

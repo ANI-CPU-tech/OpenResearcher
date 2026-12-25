@@ -9,7 +9,13 @@ import { afterEach, describe, expect, it } from 'vitest'
 const renderer = fileURLToPath(new URL('../src/renderer.tsx', import.meta.url))
 
 /** Packages the renderer must never reach: they need Node, and the renderer is a browser page. */
-const FORBIDDEN = ['@libre/core', 'better-sqlite3', 'drizzle-orm', 'drizzle-kit', 'sqlite-vec']
+const FORBIDDEN = [
+  '@openresearcher/core',
+  'better-sqlite3',
+  'drizzle-orm',
+  'drizzle-kit',
+  'sqlite-vec',
+]
 
 const NODE_BUILTINS = new Set(builtinModules)
 
@@ -21,7 +27,7 @@ const packageName = (spec: string) =>
 
 /**
  * Bundles `entry` and returns every external module it imports, following relative imports and
- * the workspace packages `@libre/ui` and `@libre/contracts` into their source. Third-party
+ * the workspace packages `@openresearcher/ui` and `@openresearcher/contracts` into their source. Third-party
  * packages are recorded, not followed.
  */
 async function externalImports(entry: string): Promise<string[]> {
@@ -41,7 +47,7 @@ async function externalImports(entry: string): Promise<string[]> {
       const isBuiltin = source.startsWith('node:') || NODE_BUILTINS.has(source.split('/')[0] ?? '')
       const name = isBuiltin ? source : packageName(source)
       // Workspace packages other than core are bundled so their own imports are checked too.
-      if (name.startsWith('@libre/') && name !== '@libre/core') return null
+      if (name.startsWith('@openresearcher/') && name !== '@openresearcher/core') return null
       seen.add(name)
       return { id: source, external: true }
     },
@@ -74,7 +80,7 @@ afterEach(() => {
 })
 
 describe('renderer entry', () => {
-  it('reaches no Node builtin, @libre/core, database or ORM package', async () => {
+  it('reaches no Node builtin, @openresearcher/core, database or ORM package', async () => {
     const imports = await externalImports(renderer)
     const bad = imports.filter(
       (name) => name.startsWith('node:') || NODE_BUILTINS.has(name) || FORBIDDEN.includes(name),
@@ -85,13 +91,16 @@ describe('renderer entry', () => {
   })
 
   it('the guard catches a forbidden import when there is one', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-guard-'))
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-guard-'))
     tmpDirs.push(dir)
     fs.writeFileSync(
       path.join(dir, 'leaf.ts'),
-      "import 'node:fs'\nimport '@libre/core'\nexport {}\n",
+      "import 'node:fs'\nimport '@openresearcher/core'\nexport {}\n",
     )
     fs.writeFileSync(path.join(dir, 'entry.ts'), "import './leaf'\nexport {}\n")
-    expect(await externalImports(path.join(dir, 'entry.ts'))).toEqual(['@libre/core', 'node:fs'])
+    expect(await externalImports(path.join(dir, 'entry.ts'))).toEqual([
+      '@openresearcher/core',
+      'node:fs',
+    ])
   })
 })

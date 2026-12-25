@@ -1,5 +1,5 @@
 /**
- * Tailwind config for LibreResearcher. Colors are CSS variables from `@libre/ui/tailwind.css`.
+ * Tailwind config for OpenResearcher. Colors are CSS variables from `@openresearcher/ui/tailwind.css`.
  *
  * Each color goes through color-mix, so opacity modifiers work: `bg-primary/10` is the primary
  * color at 10%. A plain `var(--x)` would make Tailwind 3 drop the modifier.

@@ -1,4 +1,4 @@
-import { appRoutes, type Job, type PassageId } from '@libre/contracts'
+import { appRoutes, type Job, type PassageId } from '@openresearcher/contracts'
 import {
   Alert,
   AssistantMessage,
@@ -17,7 +17,7 @@ import {
   useFeatureCall,
   useJobProgress,
   useJobs,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import type { ChatAnswer } from '../types'

@@ -1,4 +1,4 @@
-import { appRoutes, type PassageId } from '@libre/contracts'
+import { appRoutes, type PassageId } from '@openresearcher/contracts'
 import { Link } from 'react-router'
 import type { IdeasOverview } from '../types'
 

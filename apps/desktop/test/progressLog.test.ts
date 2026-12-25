@@ -1,4 +1,4 @@
-import type { JobId } from '@libre/contracts'
+import type { JobId } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { createProgressLog } from '../src/main/progressLog'
 

@@ -1,4 +1,4 @@
-import type { ArgumentMap, Gap, GapId, ModelRef, PassageId } from '@libre/contracts'
+import type { ArgumentMap, Gap, GapId, ModelRef, PassageId } from '@openresearcher/contracts'
 import { index, integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
 /** One anonymous review of a gap by one gap-finder model. */

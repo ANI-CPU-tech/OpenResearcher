@@ -1,4 +1,4 @@
-import { JobIdSchema } from '@libre/contracts'
+import { JobIdSchema } from '@openresearcher/contracts'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { ProgressLog } from '../src/index'

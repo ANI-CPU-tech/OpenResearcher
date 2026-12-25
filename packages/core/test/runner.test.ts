@@ -9,8 +9,8 @@ import type {
   JobHandler,
   JobId,
   ModelRegistry,
-} from '@libre/contracts'
-import { createFakePorts } from '@libre/contracts/testing'
+} from '@openresearcher/contracts'
+import { createFakePorts } from '@openresearcher/contracts/testing'
 import { eq } from 'drizzle-orm'
 import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
@@ -32,7 +32,7 @@ const tmpDirs: string[] = []
 const handles: ProjectHandle[] = []
 
 function tmp(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-runner-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-runner-'))
   tmpDirs.push(dir)
   return dir
 }

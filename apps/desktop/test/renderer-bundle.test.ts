@@ -36,7 +36,7 @@ async function bundle(input: string): Promise<string[]> {
 }
 
 function fixture(source: string): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-renderer-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-renderer-'))
   tmpDirs.push(dir)
   fs.writeFileSync(path.join(dir, 'leaf.ts'), source)
   fs.writeFileSync(path.join(dir, 'entry.ts'), "import './leaf'\n")
@@ -44,7 +44,7 @@ function fixture(source: string): string {
 }
 
 describe('renderer bundle', () => {
-  it('contains no @libre/core, better-sqlite3 or Node builtin', async () => {
+  it('contains no @openresearcher/core, better-sqlite3 or Node builtin', async () => {
     const modules = await bundle(entry)
     const bad = modules.filter((id) =>
       /packages\/core\/|better-sqlite3|drizzle-orm|sqlite-vec|__vite-browser-external|^node:/.test(
@@ -59,7 +59,7 @@ describe('renderer bundle', () => {
   }, 30_000)
 
   it.each([
-    "import '@libre/core'",
+    "import '@openresearcher/core'",
     "import 'better-sqlite3'",
     "import 'node:fs'",
     "import 'fs/promises'",

@@ -1,4 +1,4 @@
-import { GapIdSchema, type PassageId, type QueryHandler } from '@libre/contracts'
+import { GapIdSchema, type PassageId, type QueryHandler } from '@openresearcher/contracts'
 import { z } from 'zod'
 import { shortCite } from './cite'
 import { chooseGap, chosenGapId, listDebates, listStoredGaps } from './db/store'

@@ -1,5 +1,5 @@
-import type { Approval, Job } from '@libre/contracts'
-import { type ApprovalAnswer, ApprovalCard, Button } from '@libre/ui'
+import type { Approval, Job } from '@openresearcher/contracts'
+import { type ApprovalAnswer, ApprovalCard, Button } from '@openresearcher/ui'
 import { ChevronRight, Hand } from 'lucide-react'
 import { useState } from 'react'
 import { approvalView } from '../approvalViews'

@@ -5,7 +5,7 @@ import type {
   ProjectCreateRequest,
   ProjectOpenRequest,
   Settings,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import type { MainToWorker, WorkerChannel, WorkerToMain } from '../shared/protocol'
 
 /** One running worker process and its private port. */

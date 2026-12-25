@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import type { FeatureModule, ModelRegistry, Ports } from '@libre/contracts'
-import { createFakePorts } from '@libre/contracts/testing'
+import type { FeatureModule, ModelRegistry, Ports } from '@openresearcher/contracts'
+import { createFakePorts } from '@openresearcher/contracts/testing'
 import {
   type AppHost,
   coreMigrationsFolder,
@@ -13,7 +13,7 @@ import {
   openProject,
   type ProjectHandle,
   type RunnerEvent,
-} from '@libre/core'
+} from '@openresearcher/core'
 import { afterEach } from 'vitest'
 import { migrationsFolder } from '../src/migrations'
 import { writingModule } from '../src/worker'
@@ -57,7 +57,7 @@ export function setup(
     jobs?: FeatureModule['jobs']
   } = {},
 ) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-writing-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-writing-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [
     { id: 'core', migrationsFolder: coreMigrationsFolder },

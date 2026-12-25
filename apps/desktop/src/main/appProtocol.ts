@@ -1,11 +1,11 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
-// The window gets its page from `app://libre/`, not from a `file:` address. A page loaded from a file
+// The window gets its page from `app://openresearcher/`, not from a `file:` address. A page loaded from a file
 // could read other files on the computer. This one can only get the app's own page files.
 
 export const APP_SCHEME = 'app'
-const HOST = 'libre'
+const HOST = 'openresearcher'
 export const APP_PAGE = `${APP_SCHEME}://${HOST}/index.html`
 
 const TYPES: Record<string, string> = {
@@ -48,7 +48,7 @@ async function findFile(pagesDir: string, url: URL): Promise<string | null> {
   }
 }
 
-/** Answers requests for `app://libre/...` with the files in `pagesDir`, and nothing else. */
+/** Answers requests for `app://openresearcher/...` with the files in `pagesDir`, and nothing else. */
 export function createAppHandler(pagesDir: string): (request: Request) => Promise<Response> {
   return async (request) => {
     if (request.method !== 'GET') return answer(405)

@@ -1,4 +1,4 @@
-import { newId, type PaperId, type Passage, type PassageId } from '@libre/contracts'
+import { newId, type PaperId, type Passage, type PassageId } from '@openresearcher/contracts'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import type { Embedder } from '../processing/embed'

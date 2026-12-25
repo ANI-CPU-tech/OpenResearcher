@@ -1,4 +1,4 @@
-import { type Paper, ScreeningOutputSchema } from '@libre/contracts'
+import { type Paper, ScreeningOutputSchema } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { savePapers } from '../src/db/papers'
 import { replacePassages } from '../src/db/passages'

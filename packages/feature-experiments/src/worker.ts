@@ -1,10 +1,10 @@
-import type { FeatureModule } from '@libre/contracts'
+import type { FeatureModule } from '@openresearcher/contracts'
 import { createExperimentJob, createStartJob } from './jobs/experiment'
 import { createInstallDockerJob } from './jobs/installDocker'
 import { createPorts } from './ports'
 import { queries } from './queries'
 
-// Worker entry: runs in the background Node process. May use `@libre/core` and the database.
+// Worker entry: runs in the background Node process. May use `@openresearcher/core` and the database.
 export const experimentsModule: FeatureModule = {
   id: 'experiments',
   tablePrefix: 'exp_',

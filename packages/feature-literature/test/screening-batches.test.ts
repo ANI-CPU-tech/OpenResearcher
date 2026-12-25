@@ -1,4 +1,4 @@
-import type { Paper, PaperId, Passage, PassageId } from '@libre/contracts'
+import type { Paper, PaperId, Passage, PassageId } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { screeningBatches, screeningPrompt } from '../src/agents/screening'
 

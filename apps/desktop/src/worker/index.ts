@@ -1,5 +1,5 @@
 import { pathToFileURL } from 'node:url'
-import { type FeatureModule, SECRET_VAULT_PREFIX } from '@libre/contracts'
+import { type FeatureModule, SECRET_VAULT_PREFIX } from '@openresearcher/contracts'
 import type { MessagePortMain } from 'electron'
 import { workerModules } from '../modules.worker'
 import type { MainToWorker, WorkerInit, WorkerToMain } from '../shared/protocol'

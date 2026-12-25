@@ -1,4 +1,9 @@
-import { CheckResultSchema, ClaimIdSchema, ClaimSchema, type JobHandler } from '@libre/contracts'
+import {
+  CheckResultSchema,
+  ClaimIdSchema,
+  ClaimSchema,
+  type JobHandler,
+} from '@openresearcher/contracts'
 import { z } from 'zod'
 import { verifyAndPersistClaim } from '../checks/verifyClaim'
 

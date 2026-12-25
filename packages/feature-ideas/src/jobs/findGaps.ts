@@ -6,8 +6,8 @@ import {
   type JobHandler,
   type ModelRef,
   type PassageId,
-} from '@libre/contracts'
-import { describeModelError, retryOnBadShape } from '@libre/core'
+} from '@openresearcher/contracts'
+import { describeModelError, retryOnBadShape } from '@openresearcher/core'
 import { generateText, Output } from 'ai'
 import {
   GapReviewsSchema,

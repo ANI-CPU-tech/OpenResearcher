@@ -1,4 +1,4 @@
-import type { SourceId } from '@libre/contracts'
+import type { SourceId } from '@openresearcher/contracts'
 import type { SourceHttp } from './types'
 
 const DEFAULT_TTL_MS = 10 * 60_000

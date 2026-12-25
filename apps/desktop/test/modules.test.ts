@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { checkSharedJobs } from '@libre/core'
+import { checkSharedJobs } from '@openresearcher/core'
 import { describe, expect, it } from 'vitest'
 import { workerModules } from '../src/modules.worker'
 

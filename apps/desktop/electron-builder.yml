@@ -1,6 +1,6 @@
-appId: org.libreresearcher.app
-productName: LibreResearcher
-executableName: libreresearcher
+appId: org.openresearcher.app
+productName: OpenResearcher
+executableName: openresearcher
 directories:
   output: release
 files:
@@ -47,33 +47,33 @@ npmRebuild: false
 win:
   target: nsis
   # No spaces: GitHub turns them into dots, and latest.yml must name the uploaded file exactly.
-  artifactName: LibreResearcher-Setup-${version}.${ext}
+  artifactName: OpenResearcher-Setup-${version}.${ext}
 # Signing runs only when the release workflow has the certificate (see release.yml). The hardened
 # runtime and these entitlements are what notarization asks for; the JIT entries are for V8.
 mac:
   target: dmg
   # One dmg per chip: the release builds arm64 on an Apple-silicon runner and x64 on an Intel one.
-  artifactName: LibreResearcher-${version}-mac-${arch}.${ext}
+  artifactName: OpenResearcher-${version}-mac-${arch}.${ext}
   hardenedRuntime: true
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
 linux:
   category: Education
   # The deb needs a maintainer. A role, not a person: no personal name or email in the package.
-  maintainer: LibreResearcher contributors <noreply@libreresearcher.invalid>
-  # The default name comes from the scoped package name (`@libre/desktop`), which is not a valid
-  # deb package name and puts the file in an `@libre/` folder.
-  artifactName: libreresearcher-${version}-${arch}.${ext}
+  maintainer: OpenResearcher contributors <noreply@openresearcher.invalid>
+  # The default name comes from the scoped package name (`@openresearcher/desktop`), which is not a valid
+  # deb package name and puts the file in an `@openresearcher/` folder.
+  artifactName: openresearcher-${version}-${arch}.${ext}
   target:
     - AppImage
     - deb
 deb:
-  packageName: libreresearcher
+  packageName: openresearcher
 # electron-builder does not read GITHUB_REPOSITORY, so the repository is spelled out here.
 publish:
   provider: github
-  owner: logizel
-  repo: LibreResearcher
+  owner: ANI-CPU-tech
+  repo: OpenResearcher
 # The deb needs a project URL. Update it if the repository moves.
 extraMetadata:
-  homepage: https://github.com/logizel/LibreResearcher
+  homepage: https://github.com/ANI-CPU-tech/OpenResearcher

@@ -1,4 +1,4 @@
-import type { Ports } from '@libre/contracts'
+import type { Ports } from '@openresearcher/contracts'
 import type { FinalCheck } from '../db/schema'
 import { sentences } from '../doc'
 

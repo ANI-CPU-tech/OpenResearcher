@@ -15,7 +15,7 @@ const transformersPath = createRequire(
 ).resolve('@huggingface/transformers')
 
 describe.runIf(process.env.LR_MODELS_REAL === '1')('local model thread, real models', () => {
-  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-models-'))
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-models-'))
   const thread = createLocalModelThread({
     transformersUrl: pathToFileURL(transformersPath).href,
     cacheDir,

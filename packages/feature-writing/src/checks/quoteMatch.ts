@@ -1,4 +1,4 @@
-import type { CheckResult, Claim, Passage } from '@libre/contracts'
+import type { CheckResult, Claim, Passage } from '@openresearcher/contracts'
 
 const DOUBLE_QUOTED_TEXT = /"([^"]*)"|\u201C([^\u201D]*)\u201D/g
 

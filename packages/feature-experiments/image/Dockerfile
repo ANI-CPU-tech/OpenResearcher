@@ -3,7 +3,7 @@
 # changes. Base images are pinned by digest, so a build gives the same image every time.
 #
 # Published by .github/workflows/experiment-image.yml as
-# ghcr.io/logizel/libreresearcher-experiment:<VERSION>. Change VERSION in this folder with every
+# ghcr.io/ani-cpu-tech/openresearcher-experiment:<VERSION>. Change VERSION in this folder with every
 # change to this file. When the app cannot pull the image, it builds this same file on the
 # researcher's computer.
 FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
@@ -22,7 +22,7 @@ ENV PYTHONUNBUFFERED=1 \
     UV_LINK_MODE=copy \
     HOME=/tmp
 
-LABEL org.opencontainers.image.source="https://github.com/logizel/LibreResearcher" \
-      org.opencontainers.image.description="LibreResearcher experiment sandbox"
+LABEL org.opencontainers.image.source="https://github.com/ANI-CPU-tech/OpenResearcher" \
+      org.opencontainers.image.description="OpenResearcher experiment sandbox"
 
 WORKDIR /tmp

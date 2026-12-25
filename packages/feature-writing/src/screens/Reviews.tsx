@@ -10,7 +10,7 @@ import {
   useApprovals,
   useFeatureCall,
   useJobs,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { useEffect, useState } from 'react'
 import { lastFailed } from './lastFailed'
 import { WritingTabs } from './WritingTabs'

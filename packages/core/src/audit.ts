@@ -1,4 +1,9 @@
-import { type AuditEntry, AuditEntrySchema, type JobId, type ModuleId } from '@libre/contracts'
+import {
+  type AuditEntry,
+  AuditEntrySchema,
+  type JobId,
+  type ModuleId,
+} from '@openresearcher/contracts'
 import { and, asc, eq, sql } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { coreAudit } from './db/schema'

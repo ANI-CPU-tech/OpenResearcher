@@ -1,5 +1,5 @@
-import type { ApprovalId } from '@libre/contracts'
-import type { ApprovalAnswer } from '@libre/ui'
+import type { ApprovalId } from '@openresearcher/contracts'
+import type { ApprovalAnswer } from '@openresearcher/ui'
 import { useRef } from 'react'
 import { useAction } from './useAction'
 
@@ -16,7 +16,7 @@ export function useRespond(): {
     sending.current.add(id)
     void run(async () => {
       try {
-        await window.libre.invoke('approvals:respond', { ...answer, id })
+        await window.openresearcher.invoke('approvals:respond', { ...answer, id })
       } finally {
         sending.current.delete(id)
       }

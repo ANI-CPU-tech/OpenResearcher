@@ -1,6 +1,6 @@
 import fsp from 'node:fs/promises'
 import path from 'node:path'
-import { installPythonPackages, runPython } from '@libre/core'
+import { installPythonPackages, runPython } from '@openresearcher/core'
 import type { ExtractedText } from './types'
 
 type Box = [number, number, number, number]

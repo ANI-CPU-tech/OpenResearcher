@@ -1,5 +1,12 @@
-import type { JobId } from '@libre/contracts'
-import { AppShell, Button, LoadingState, TabStrip, Tooltip, TooltipProvider } from '@libre/ui'
+import type { JobId } from '@openresearcher/contracts'
+import {
+  AppShell,
+  Button,
+  LoadingState,
+  TabStrip,
+  Tooltip,
+  TooltipProvider,
+} from '@openresearcher/ui'
 import { PanelRight, Search } from 'lucide-react'
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router'

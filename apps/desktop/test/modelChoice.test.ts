@@ -1,4 +1,4 @@
-import type { ProviderConfig } from '@libre/contracts'
+import type { ProviderConfig } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { checkerProblem, readChoice, writeChoice } from '../src/renderer/modelChoice'
 import { presetOf } from '../src/shared/providerPresets'

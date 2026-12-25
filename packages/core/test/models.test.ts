@@ -1,4 +1,4 @@
-import type { ModelAssignments, ProviderConfig } from '@libre/contracts'
+import type { ModelAssignments, ProviderConfig } from '@openresearcher/contracts'
 import { generateText, Output, streamText } from 'ai'
 import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'

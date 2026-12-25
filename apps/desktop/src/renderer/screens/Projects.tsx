@@ -1,5 +1,5 @@
-import type { Project, ProjectCreateRequest } from '@libre/contracts'
-import { Button, cn, PageHeader } from '@libre/ui'
+import type { Project, ProjectCreateRequest } from '@openresearcher/contracts'
+import { Button, cn, PageHeader } from '@openresearcher/ui'
 import { FolderOpen } from 'lucide-react'
 import { useState } from 'react'
 import { ErrorNote } from '../ErrorNote'
@@ -37,11 +37,11 @@ export function Projects({
     })
 
   const open = (folder: string) =>
-    change(() => window.libre.invoke('project:open', { dir: folder }))
+    change(() => window.openresearcher.invoke('project:open', { dir: folder }))
 
   const pickAndOpen = () =>
     run(async () => {
-      const folder = await window.libre.invoke('project:pickDir')
+      const folder = await window.openresearcher.invoke('project:pickDir')
       if (folder !== null) await open(folder)
     })
 

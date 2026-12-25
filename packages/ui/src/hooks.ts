@@ -1,4 +1,4 @@
-import type { Approval, Job, ModuleId } from '@libre/contracts'
+import type { Approval, Job, ModuleId } from '@openresearcher/contracts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { featureCall, invoke } from './app'
 
@@ -67,12 +67,12 @@ export function useFeatureCall<T>(
 
     start.current = () => void load()
     const stop = [
-      window.libre.on('data:changed', (change) => {
+      window.openresearcher.on('data:changed', (change) => {
         const { topic } = change
         if (change.module !== module) return
         if (wanted === null || topic === undefined || wanted.includes(topic)) void load()
       }),
-      window.libre.on('project:changed', () => {
+      window.openresearcher.on('project:changed', () => {
         // Another project's data must not stay on the screen.
         setData(undefined)
         void load()
@@ -115,7 +115,7 @@ function useLiveList<T extends { id: string }>(
     }
     const stop = [
       ...follow((item) => setItems((list) => upsert(list, item))),
-      window.libre.on('project:changed', ({ project }) => {
+      window.openresearcher.on('project:changed', ({ project }) => {
         newest++
         setItems([])
         if (project) reload()
@@ -134,7 +134,7 @@ function useLiveList<T extends { id: string }>(
 export function useJobs(): Job[] {
   return useLiveList(
     () => invoke('jobs:list'),
-    (onItem) => [window.libre.on('jobs:updated', onItem)],
+    (onItem) => [window.openresearcher.on('jobs:updated', onItem)],
   )
 }
 
@@ -143,8 +143,8 @@ export function useApprovals(): Approval[] {
   return useLiveList(
     () => invoke('approvals:list'),
     (onItem) => [
-      window.libre.on('approvals:created', onItem),
-      window.libre.on('approvals:updated', onItem),
+      window.openresearcher.on('approvals:created', onItem),
+      window.openresearcher.on('approvals:updated', onItem),
     ],
   )
 }
@@ -161,10 +161,10 @@ let tracking = false
  * again does nothing. Without it, `useJobProgress` shows only messages sent after a screen opened.
  */
 export function trackJobProgress(): void {
-  if (tracking || typeof window === 'undefined' || !window.libre) return
+  if (tracking || typeof window === 'undefined' || !window.openresearcher) return
   tracking = true
   // After a reload, start from what main kept, so screens show the current step at once.
-  window.libre
+  window.openresearcher
     .invoke('jobs:progressLog')
     .then((log) => {
       for (const [jobId, events] of Object.entries(log)) {
@@ -176,7 +176,7 @@ export function trackJobProgress(): void {
       }
     })
     .catch(() => {})
-  window.libre.on('jobs:progress', (event) => {
+  window.openresearcher.on('jobs:progress', (event) => {
     const list = progressCache.get(event.jobId) ?? []
     list.push({ message: event.message, data: event.data })
     if (list.length > 200) list.splice(0, list.length - 200)
@@ -196,7 +196,7 @@ export function useJobProgress(jobId: string | undefined): ProgressItem[] {
   useEffect(() => {
     setEvents(jobId ? [...(progressCache.get(jobId) ?? [])] : [])
     if (!jobId) return
-    return window.libre.on('jobs:progress', (event) => {
+    return window.openresearcher.on('jobs:progress', (event) => {
       if (event.jobId !== jobId) return
       setEvents((list) => [...list.slice(-199), { message: event.message, data: event.data }])
     })

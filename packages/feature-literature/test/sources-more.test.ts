@@ -1,4 +1,4 @@
-import type { AppSettings, SecretId } from '@libre/contracts'
+import type { AppSettings, SecretId } from '@openresearcher/contracts'
 import { describe, expect, it, vi } from 'vitest'
 import { arxivClient } from '../src/sources/arxiv'
 import { coreClient } from '../src/sources/core'

@@ -13,7 +13,7 @@ import {
   useApprovals,
   useFeatureCall,
   useJobs,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { SetupReview } from '../approvals/SetupReview'

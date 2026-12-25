@@ -14,7 +14,7 @@ const FATAL_EXIT_MS = 1000
 
 /** Starts the worker process and gives it one end of a private port. */
 export function spawnWorker(file: string, init: WorkerInit): WorkerConnection {
-  const child = utilityProcess.fork(file, [], { serviceName: 'LibreResearcher worker' })
+  const child = utilityProcess.fork(file, [], { serviceName: 'OpenResearcher worker' })
   const { port1, port2 } = new MessageChannelMain()
   return connectWorker(child, { ours: port1, theirs: port2 }, init)
 }

@@ -4,8 +4,8 @@ import {
   type Ports,
   type SearchLogEntry,
   SOURCE_LABELS,
-} from '@libre/contracts'
-import { coreProject, listAudit } from '@libre/core'
+} from '@openresearcher/contracts'
+import { coreProject, listAudit } from '@openresearcher/core'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { loadManuscript, sameTitle } from './db/manuscript'
 import { writeSection } from './db/sections'
@@ -128,7 +128,7 @@ export function aiStatementText(audit: AuditEntry[], checkedClaims: number): str
   )
   const approved = [...approvedKinds].map((k) => APPROVED[k] as string)
   const parts = [
-    `The authors used AI models through LibreResearcher, an open-source research tool, for ${list(uses)}.`,
+    `The authors used AI models through OpenResearcher, an open-source research tool, for ${list(uses)}.`,
     'Model calls went to the providers the authors chose; papers were processed on the authors’ own computer.',
   ]
   if (checkedClaims > 0) {

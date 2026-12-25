@@ -1,4 +1,4 @@
-import type { CheckResult, Claim, ClaimCheckerOutput, Job } from '@libre/contracts'
+import type { CheckResult, Claim, ClaimCheckerOutput, Job } from '@openresearcher/contracts'
 import type { ReactNode } from 'react'
 import { Link, useInRouterContext } from 'react-router'
 

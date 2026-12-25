@@ -1,4 +1,4 @@
-import type { Paper, Passage } from '@libre/contracts'
+import type { Paper, Passage } from '@openresearcher/contracts'
 import { paperBlock } from './screening'
 
 /** Passages shown per paper when filling the evidence table. */

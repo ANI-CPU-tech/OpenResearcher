@@ -147,7 +147,7 @@ jobs:
           fi
           publish=always
           if [ "$SIGN_WINDOWS" = true ] || [ "$INTEL" = true ]; then publish=never; fi
-          pnpm --filter @libre/desktop exec electron-builder --publish "$publish"
+          pnpm --filter @openresearcher/desktop exec electron-builder --publish "$publish"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_LINK: ${{ startsWith(matrix.os, 'macos') && secrets.MAC_CERTIFICATE_P12_BASE64 || '' }}

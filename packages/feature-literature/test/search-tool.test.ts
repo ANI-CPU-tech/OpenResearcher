@@ -1,4 +1,4 @@
-import type { SourceId } from '@libre/contracts'
+import type { SourceId } from '@openresearcher/contracts'
 import { describe, expect, it, vi } from 'vitest'
 import type { SourceClient, SourcePaper } from '../src/sources/types'
 import { searchSources } from '../src/tools/search'

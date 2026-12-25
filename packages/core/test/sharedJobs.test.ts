@@ -7,8 +7,8 @@ import {
   PlannerInputSchema,
   ResearchInputSchema,
   sharedJobs,
-} from '@libre/contracts'
-import { createFakePorts } from '@libre/contracts/testing'
+} from '@openresearcher/contracts'
+import { createFakePorts } from '@openresearcher/contracts/testing'
 import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { checkSharedJobs, createJobRunner, openProject, type ProjectHandle } from '../src/index'
@@ -79,7 +79,7 @@ describe('checkSharedJobs', () => {
       yearTo: z.number().int(),
     })
     expect(() => checkSharedJobs([literature(job('literature.plan', copy))])).toThrow(
-      'Job "literature.plan" in "literature" must use its input schema from sharedJobs in @libre/contracts',
+      'Job "literature.plan" in "literature" must use its input schema from sharedJobs in @openresearcher/contracts',
     )
     expect(() =>
       checkSharedJobs([
@@ -100,7 +100,7 @@ describe('checkSharedJobs', () => {
   })
 
   it('stops the job runner from starting', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-shared-'))
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-shared-'))
     tmpDirs.push(dir)
     const project = openProject(dir, [])
     handles.push(project)

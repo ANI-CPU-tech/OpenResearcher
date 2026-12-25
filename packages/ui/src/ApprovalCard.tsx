@@ -1,4 +1,4 @@
-import type { Approval, ApprovalAnswer } from '@libre/contracts'
+import type { Approval, ApprovalAnswer } from '@openresearcher/contracts'
 import { Check, ChevronRight, Pencil, X } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from './Button'

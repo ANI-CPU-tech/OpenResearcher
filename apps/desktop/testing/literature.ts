@@ -6,8 +6,11 @@ import {
   PassageIdSchema,
   type QueryHandler,
   type ResearchInput,
-} from '@libre/contracts'
-import { createLiteratureModule, type LiteratureModuleDeps } from '@libre/feature-literature/worker'
+} from '@openresearcher/contracts'
+import {
+  createLiteratureModule,
+  type LiteratureModuleDeps,
+} from '@openresearcher/feature-literature/worker'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
 

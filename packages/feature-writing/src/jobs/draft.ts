@@ -11,8 +11,8 @@ import {
   type PassageId,
   type RunId,
   SectionIdSchema,
-} from '@libre/contracts'
-import { retryOnBadShape } from '@libre/core'
+} from '@openresearcher/contracts'
+import { retryOnBadShape } from '@openresearcher/core'
 import { generateText, Output } from 'ai'
 import { z } from 'zod'
 import { checkNumbersMatch } from '../checks/numbersMatch'

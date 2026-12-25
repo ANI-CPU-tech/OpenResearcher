@@ -15,8 +15,8 @@ import {
   SecretIdSchema,
   type SecretsStatus,
   type Settings as SettingsData,
-} from '@libre/contracts'
-import { Button, Input, Label, PageHeader } from '@libre/ui'
+} from '@openresearcher/contracts'
+import { Button, Input, Label, PageHeader } from '@openresearcher/ui'
 import { Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import {
@@ -85,13 +85,13 @@ export function Settings() {
     setApp(settings.app ?? {})
     setJobLimit(String(settings.jobConcurrency ?? DEFAULT_JOB_CONCURRENCY))
   }
-  const loadKeys = async () => setKeys(await window.libre.invoke('keys:status'))
-  const loadSecrets = async () => setSecrets(await window.libre.invoke('secrets:status'))
+  const loadKeys = async () => setKeys(await window.openresearcher.invoke('keys:status'))
+  const loadSecrets = async () => setSecrets(await window.openresearcher.invoke('secrets:status'))
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: load once
   useEffect(() => {
     void run(async () => {
-      show(await window.libre.invoke('settings:get'))
+      show(await window.openresearcher.invoke('settings:get'))
       await loadKeys()
       await loadSecrets()
     })
@@ -115,7 +115,7 @@ export function Settings() {
       providers: next,
       assignments: pruneAssignments(saved.assignments, next, renamed),
     }
-    await window.libre.invoke('settings:set', settings)
+    await window.openresearcher.invoke('settings:set', settings)
     setSaved(settings)
     if (!modelsDirty) setChoice(readChoice(settings.assignments))
     await loadKeys()
@@ -166,7 +166,7 @@ export function Settings() {
       const problem = checkerProblem(choice, providers)
       if (problem) throw new Error(`Claim checker: ${problem}`)
       const next = { ...saved, assignments: writeChoice(choice) }
-      await window.libre.invoke('settings:set', next)
+      await window.openresearcher.invoke('settings:set', next)
       show(next)
       setNotice({ where: 'models', text: 'Models saved. New jobs use them.' })
     })
@@ -189,7 +189,7 @@ export function Settings() {
         )
       }
       const next = { ...saved, app: Object.fromEntries(filled), jobConcurrency }
-      await window.libre.invoke('settings:set', next)
+      await window.openresearcher.invoke('settings:set', next)
       setSaved(next)
       setNotice({ where: 'more', text: 'Settings saved.' })
     })

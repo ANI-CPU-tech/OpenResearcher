@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { APP_SETTING_HELP, SECRET_HELP } from '@libre/contracts'
-import { createFakeModel, listProviderModels, testProviderKey } from '@libre/core'
-import { DOCKER_HELP_URLS } from '@libre/feature-experiments/help'
+import { APP_SETTING_HELP, SECRET_HELP } from '@openresearcher/contracts'
+import { createFakeModel, listProviderModels, testProviderKey } from '@openresearcher/core'
+import { DOCKER_HELP_URLS } from '@openresearcher/feature-experiments/help'
 import {
   app,
   BrowserWindow,
@@ -74,7 +74,7 @@ function createWindow(): void {
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
-    title: 'LibreResearcher',
+    title: 'OpenResearcher',
     webPreferences: {
       preload: path.join(outDir, 'preload/index.cjs'),
       contextIsolation: true,
@@ -123,7 +123,7 @@ function lockDownPages(): void {
 
 function showError(message: string): void {
   console.error(message)
-  const options = { type: 'error' as const, title: 'LibreResearcher', message }
+  const options = { type: 'error' as const, title: 'OpenResearcher', message }
   void (window ? dialog.showMessageBox(window, options) : dialog.showMessageBox(options))
 }
 
@@ -245,7 +245,7 @@ async function main(): Promise<void> {
       askToRestart: async (version) => {
         const options = {
           type: 'info' as const,
-          message: `LibreResearcher ${version} is ready to install.`,
+          message: `OpenResearcher ${version} is ready to install.`,
           detail:
             'Restart now to use it. Running jobs stop, and continue when you open their project again. If you choose Later, it installs when you quit.',
           buttons: ['Restart now', 'Later'],
@@ -265,7 +265,7 @@ async function main(): Promise<void> {
 // Two copies of the app could open the same project and run its jobs twice.
 if (app.requestSingleInstanceLock()) {
   main().catch((e: unknown) => {
-    dialog.showErrorBox('LibreResearcher could not start', String(e))
+    dialog.showErrorBox('OpenResearcher could not start', String(e))
     app.exit(1)
   })
 } else app.quit()

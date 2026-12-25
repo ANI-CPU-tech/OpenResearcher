@@ -1,5 +1,5 @@
 import path from 'node:path'
-import type { AppSettings, BaseContext, ModelRegistry, SecretId } from '@libre/contracts'
+import type { AppSettings, BaseContext, ModelRegistry, SecretId } from '@openresearcher/contracts'
 import type { ProjectHandle } from './db/open'
 
 /** What the app gives to worker code besides the project and the models. */

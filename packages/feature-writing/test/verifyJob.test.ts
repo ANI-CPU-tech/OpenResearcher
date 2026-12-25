@@ -11,8 +11,8 @@ import {
   type SectionId,
   SectionIdSchema,
   type ToolContext,
-} from '@libre/contracts'
-import { createFakePorts, fixtures } from '@libre/contracts/testing'
+} from '@openresearcher/contracts'
+import { createFakePorts, fixtures } from '@openresearcher/contracts/testing'
 import {
   coreMigrationsFolder,
   createJobRunner,
@@ -21,7 +21,7 @@ import {
   type ProjectHandle,
   type RunnerEvent,
   UnassignedAgentError,
-} from '@libre/core'
+} from '@openresearcher/core'
 import type { LanguageModel } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { eq } from 'drizzle-orm'
@@ -102,7 +102,7 @@ afterEach(() => {
 })
 
 function setupWithModels(models: ModelRegistry) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-wr-job-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-wr-job-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [
     { id: 'core', migrationsFolder: coreMigrationsFolder },

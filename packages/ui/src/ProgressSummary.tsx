@@ -1,4 +1,4 @@
-import { type ProgressData, ProgressDataSchema, SOURCE_LABELS } from '@libre/contracts'
+import { type ProgressData, ProgressDataSchema, SOURCE_LABELS } from '@openresearcher/contracts'
 
 /**
  * Reads `ProgressData` from a progress event's `data`, field by field. A job may send other

@@ -7,7 +7,7 @@ import type {
   Run,
   SectionId,
   SectionVersion,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import {
   Button,
   featureCall,
@@ -16,7 +16,7 @@ import {
   PageHeader,
   useFeatureCall,
   useJobs,
-} from '@libre/ui'
+} from '@openresearcher/ui'
 import type { JSONContent } from '@tiptap/react'
 import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { passageLabel, runLabel } from '../cite'
@@ -514,10 +514,10 @@ export function WritingWorkspace({
   const [progressByJobId, setProgressByJobId] = useState<Record<string, string>>({})
 
   useEffect(() => {
-    const offProgress = window.libre.on('jobs:progress', ({ jobId, message }) => {
+    const offProgress = window.openresearcher.on('jobs:progress', ({ jobId, message }) => {
       setProgressByJobId((prev) => ({ ...prev, [jobId]: message }))
     })
-    const offProject = window.libre.on('project:changed', () => {
+    const offProject = window.openresearcher.on('project:changed', () => {
       setProgressByJobId({})
     })
     return () => {

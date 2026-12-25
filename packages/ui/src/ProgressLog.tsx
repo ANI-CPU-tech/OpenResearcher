@@ -1,4 +1,4 @@
-import type { IpcEvents } from '@libre/contracts'
+import type { IpcEvents } from '@openresearcher/contracts'
 
 export type ProgressEvent = IpcEvents['jobs:progress']
 

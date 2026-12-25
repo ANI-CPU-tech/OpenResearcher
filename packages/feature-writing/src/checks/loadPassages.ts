@@ -1,4 +1,4 @@
-import type { Passage, PassageId, Ports } from '@libre/contracts'
+import type { Passage, PassageId, Ports } from '@openresearcher/contracts'
 
 /**
  * Loads the passages a claim cites, through the passages port, in the order asked. Ids the port

@@ -1,4 +1,4 @@
-import type { BaseContext, Ports } from '@libre/contracts'
+import type { BaseContext, Ports } from '@openresearcher/contracts'
 import { chosenGapId, getStoredGaps, listStoredGaps, toGap } from './db/store'
 
 /** The real ideas port, read by experiments and writing. Reviews and scores stay inside ideas. */

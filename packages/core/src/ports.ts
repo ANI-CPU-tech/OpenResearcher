@@ -1,4 +1,4 @@
-import { PORT_NAMES, type Ports, PortUnavailableError } from '@libre/contracts'
+import { PORT_NAMES, type Ports, PortUnavailableError } from '@openresearcher/contracts'
 
 /** A stand-in whose every method rejects with `PortUnavailableError` for `name`. */
 function unavailablePort<K extends keyof Ports>(name: K): Ports[K] {

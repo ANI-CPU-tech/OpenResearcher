@@ -1,4 +1,4 @@
-import type { AppSettings, Paper, SecretId, SourceId } from '@libre/contracts'
+import type { AppSettings, Paper, SecretId, SourceId } from '@openresearcher/contracts'
 
 /** One source's JSON API, with rate limits and caching applied. */
 export interface SourceHttp {

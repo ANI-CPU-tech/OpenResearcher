@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fixtures } from '@libre/contracts/testing'
+import { fixtures } from '@openresearcher/contracts/testing'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createExperimentJob, createStartJob } from '../src/jobs/experiment'
 import type { SetupProposal } from '../src/protocol'
@@ -64,7 +64,7 @@ function fakeSandbox() {
 
 /** A setup folder as a researcher would pick it. */
 function setupFolder() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-exp-folder-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-exp-folder-'))
   dirs.push(dir)
   fs.writeFileSync(path.join(dir, 'method.py'), 'SCORE = 0.5\n')
   fs.writeFileSync(path.join(dir, 'eval.py'), 'print("eval")\n')

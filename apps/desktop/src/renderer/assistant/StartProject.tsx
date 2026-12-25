@@ -1,4 +1,4 @@
-import { Button, Input, Label } from '@libre/ui'
+import { Button, Input, Label } from '@openresearcher/ui'
 import { FolderPlus } from 'lucide-react'
 import { useState } from 'react'
 import { ErrorNote } from '../ErrorNote'
@@ -36,7 +36,7 @@ export function StartProject({
         // Checked before the folder dialog, so a typo does not cost a trip through it.
         const early = readProjectForm('-', { name, topic, venue, yearFrom, yearTo })
         if (typeof early === 'string') throw new Error(early)
-        const dir = await window.libre.invoke('project:pickDir')
+        const dir = await window.openresearcher.invoke('project:pickDir')
         if (dir === null) return
         const req = readProjectForm(dir, { name, topic, venue, yearFrom, yearTo })
         if (typeof req === 'string') throw new Error(req)

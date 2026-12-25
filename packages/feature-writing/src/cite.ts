@@ -1,4 +1,4 @@
-import { type Paper, type Passage, personAuthors, type Run } from '@libre/contracts'
+import { type Paper, type Passage, personAuthors, type Run } from '@openresearcher/contracts'
 
 /** "Najm et al. 2026": how the draft and the editor name a paper. */
 export function shortCite(paper: Pick<Paper, 'authors' | 'year' | 'title'>): string {

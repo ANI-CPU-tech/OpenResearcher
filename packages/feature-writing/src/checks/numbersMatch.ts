@@ -1,4 +1,4 @@
-import type { CheckResult, Claim, Passage, Run } from '@libre/contracts'
+import type { CheckResult, Claim, Passage, Run } from '@openresearcher/contracts'
 
 export const VERIFY_VALUE_PLACEHOLDER = '[VALUE: verify]'
 

@@ -1,4 +1,4 @@
-import type { QueryHandler } from '@libre/contracts'
+import type { QueryHandler } from '@openresearcher/contracts'
 import { z } from 'zod'
 import { getRunRow, listSetupSummaries, runsOf, toRunSummary } from './db/store'
 import { createDocker } from './docker/cli'

@@ -1,4 +1,4 @@
-import { createKeyVault, type KeyVault } from '@libre/core'
+import { createKeyVault, type KeyVault } from '@openresearcher/core'
 
 /** The part of Electron's `safeStorage` we use. */
 export interface SafeStorageLike {

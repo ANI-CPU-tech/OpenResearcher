@@ -1,4 +1,4 @@
-import type { BaseContext, Ports } from '@libre/contracts'
+import type { BaseContext, Ports } from '@openresearcher/contracts'
 import { getRunRow, listAllRuns, toRun } from './db/store'
 
 /** The real runs port: every run of every setup, oldest first, with failed runs marked not kept. */

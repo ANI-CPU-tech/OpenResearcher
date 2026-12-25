@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { type ModelRef, type Run, type RunId, RunIdSchema } from '@libre/contracts'
+import { type ModelRef, type Run, type RunId, RunIdSchema } from '@openresearcher/contracts'
 import { and, asc, desc, eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import type { RunSummary, SetupProposal, SetupSummary } from '../protocol'

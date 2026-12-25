@@ -1,4 +1,4 @@
-import type { PassageId } from '@libre/contracts'
+import type { PassageId } from '@openresearcher/contracts'
 import { describe, expect, it } from 'vitest'
 import { createTransformersReranker, RERANK_BATCH } from '../src/processing/rerank'
 

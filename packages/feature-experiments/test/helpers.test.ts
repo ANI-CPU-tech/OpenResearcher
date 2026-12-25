@@ -11,7 +11,7 @@ afterEach(() => {
 })
 
 function tempDir(files: Record<string, string> = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-exp-helpers-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-exp-helpers-'))
   dirs.push(dir)
   for (const [name, text] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true })

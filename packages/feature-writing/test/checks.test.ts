@@ -7,8 +7,8 @@ import {
   type Run,
   type RunId,
   SectionIdSchema,
-} from '@libre/contracts'
-import { createFakePorts, fixtures } from '@libre/contracts/testing'
+} from '@openresearcher/contracts'
+import { createFakePorts, fixtures } from '@openresearcher/contracts/testing'
 import { describe, expect, it } from 'vitest'
 import { resolveClaimEvidence } from '../src/checks/citations'
 import { checkNumbersMatch, VERIFY_VALUE_PLACEHOLDER } from '../src/checks/numbersMatch'

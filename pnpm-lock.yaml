@@ -319,25 +319,25 @@ importers:
         specifier: 'catalog:'
         version: 0.1.9
     devDependencies:
-      '@libre/contracts':
+      '@openresearcher/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@libre/core':
+      '@openresearcher/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@libre/feature-experiments':
+      '@openresearcher/feature-experiments':
         specifier: workspace:*
         version: link:../../packages/feature-experiments
-      '@libre/feature-ideas':
+      '@openresearcher/feature-ideas':
         specifier: workspace:*
         version: link:../../packages/feature-ideas
-      '@libre/feature-literature':
+      '@openresearcher/feature-literature':
         specifier: workspace:*
         version: link:../../packages/feature-literature
-      '@libre/feature-writing':
+      '@openresearcher/feature-writing':
         specifier: workspace:*
         version: link:../../packages/feature-writing
-      '@libre/ui':
+      '@openresearcher/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@playwright/test':
@@ -425,7 +425,7 @@ importers:
       '@ai-sdk/openai-compatible':
         specifier: ^3.0.94
         version: 3.0.97(zod@4.6.7)
-      '@libre/contracts':
+      '@openresearcher/contracts':
         specifier: workspace:*
         version: link:../contracts
       ai:
@@ -453,13 +453,13 @@ importers:
 
   packages/feature-experiments:
     dependencies:
-      '@libre/contracts':
+      '@openresearcher/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@libre/core':
+      '@openresearcher/core':
         specifier: workspace:*
         version: link:../core
-      '@libre/ui':
+      '@openresearcher/ui':
         specifier: workspace:*
         version: link:../ui
       ai:
@@ -508,13 +508,13 @@ importers:
 
   packages/feature-ideas:
     dependencies:
-      '@libre/contracts':
+      '@openresearcher/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@libre/core':
+      '@openresearcher/core':
         specifier: workspace:*
         version: link:../core
-      '@libre/ui':
+      '@openresearcher/ui':
         specifier: workspace:*
         version: link:../ui
       ai:
@@ -566,13 +566,13 @@ importers:
       '@huggingface/transformers':
         specifier: 'catalog:'
         version: 4.3.2(@types/node@24.19.4)
-      '@libre/contracts':
+      '@openresearcher/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@libre/core':
+      '@openresearcher/core':
         specifier: workspace:*
         version: link:../core
-      '@libre/ui':
+      '@openresearcher/ui':
         specifier: workspace:*
         version: link:../ui
       ai:
@@ -624,13 +624,13 @@ importers:
 
   packages/feature-writing:
     dependencies:
-      '@libre/contracts':
+      '@openresearcher/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@libre/core':
+      '@openresearcher/core':
         specifier: workspace:*
         version: link:../core
-      '@libre/ui':
+      '@openresearcher/ui':
         specifier: workspace:*
         version: link:../ui
       '@tiptap/pm':
@@ -688,7 +688,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@libre/contracts':
+      '@openresearcher/contracts':
         specifier: workspace:*
         version: link:../contracts
       class-variance-authority:

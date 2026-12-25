@@ -1,6 +1,11 @@
 import { createHash } from 'node:crypto'
-import { type JobHandler, type Passage, type PassageId, PassageIdSchema } from '@libre/contracts'
-import { assembleContext } from '@libre/core'
+import {
+  type JobHandler,
+  type Passage,
+  type PassageId,
+  PassageIdSchema,
+} from '@openresearcher/contracts'
+import { assembleContext } from '@openresearcher/core'
 import { Output, streamText } from 'ai'
 import { asc, desc } from 'drizzle-orm'
 import { z } from 'zod'

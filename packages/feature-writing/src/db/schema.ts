@@ -7,7 +7,7 @@ import type {
   PassageId,
   RunId,
   SectionId,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { sql } from 'drizzle-orm'
 import { check, index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 import type { VenueProfile } from '../venues'

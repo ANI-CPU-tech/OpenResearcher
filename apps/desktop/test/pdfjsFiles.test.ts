@@ -24,7 +24,7 @@ afterEach(() => {
 })
 
 async function filesWith(plugin: ReturnType<typeof pdfjsFiles>): Promise<string[]> {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-pdfjs-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openresearcher-pdfjs-'))
   tmpDirs.push(dir)
   fs.writeFileSync(path.join(dir, 'entry.js'), 'console.log(1)')
   const result = (await build({

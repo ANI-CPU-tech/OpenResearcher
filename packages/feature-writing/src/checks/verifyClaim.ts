@@ -8,7 +8,7 @@ import type {
   PassageId,
   Ports,
   Run,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { type ClaimCheckerRunResult, runClaimChecker } from './claimChecker'
 import {

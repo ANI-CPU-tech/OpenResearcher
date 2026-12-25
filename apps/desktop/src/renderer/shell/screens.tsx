@@ -1,4 +1,4 @@
-import type { ModuleId } from '@libre/contracts'
+import type { ModuleId } from '@openresearcher/contracts'
 import {
   Activity,
   BookOpen,

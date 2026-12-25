@@ -5,7 +5,7 @@ import {
   type ClaimId,
   ClaimSchema,
   type Ports,
-} from '@libre/contracts'
+} from '@openresearcher/contracts'
 import { eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { wr_CheckResults, wr_Claims } from '../db/schema'
