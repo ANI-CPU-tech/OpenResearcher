@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import type { ModelRegistry } from '@libre/contracts'
+import { createFakePorts } from '@libre/contracts/testing'
 import {
   coreMigrationsFolder,
   createBaseContext,
@@ -10,7 +12,6 @@ import {
   openProject,
   type ProjectHandle,
   type RunnerEvent,
-  wirePorts,
 } from '@libre/core'
 import { afterEach } from 'vitest'
 import { migrationsFolder } from '../src/migrations'
@@ -46,7 +47,7 @@ afterEach(() => {
 })
 
 /** A new project in a temporary folder, with this module's jobs and queries ready to run. */
-export function setup() {
+export function setup(opts: { models?: ModelRegistry } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libre-ideas-'))
   tmpDirs.push(dir)
   const project = openProject(dir, [
@@ -55,15 +56,17 @@ export function setup() {
   ])
   projects.push(project)
   const events: RunnerEvent[] = []
-  const models = createModelRegistry({
-    settings: { providers: [], assignments: [] },
-    getKey: () => null,
-    fake: true,
-  })
+  const models =
+    opts.models ??
+    createModelRegistry({
+      settings: { providers: [], assignments: [] },
+      getKey: () => null,
+      fake: true,
+    })
   const shared = {
     project,
     modules: [ideasModule],
-    ports: wirePorts([], { fakes: true }),
+    ports: createFakePorts(),
     models,
     emit: (e: RunnerEvent) => void events.push(e),
   }

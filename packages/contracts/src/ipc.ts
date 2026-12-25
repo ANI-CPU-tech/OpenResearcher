@@ -80,6 +80,9 @@ export type KeyTestRequest = z.infer<typeof KeyTestRequestSchema>
 
 export type KeyTestResult = { ok: boolean; error?: string }
 
+/** The models a provider offers, read with its stored key. `error` says why there is no list. */
+export type KeyModelsResult = { ok: true; models: string[] } | { ok: false; error: string }
+
 /** `backend` is the safeStorage backend name; `basic_text` means keys are NOT encrypted. */
 export type KeysStatus = { keys: { providerId: string; stored: boolean }[]; backend: string }
 
@@ -138,10 +141,17 @@ export type IpcInvoke = {
   'approvals:respond': (res: ApprovalResponse) => Promise<void>
   /** The open project's audit log, oldest first. */
   'audit:list': () => Promise<AuditEntry[]>
+  /**
+   * The newest progress messages of each job of the open project, oldest first, as main saw them
+   * since the project opened. A window that loads again uses it to show what running jobs are doing.
+   */
+  'jobs:progressLog': () => Promise<Record<string, Array<IpcEvents['jobs:progress']>>>
   /** Answers with whatever the query returned. Binary data arrives as `Uint8Array`. */
   'feature:call': (req: FeatureCallRequest) => Promise<unknown>
   'keys:set': (req: KeySetRequest) => Promise<KeySetResult>
   'keys:test': (req: KeyTestRequest) => Promise<KeyTestResult>
+  /** The model ids of a provider, from its own list, read with the stored key. */
+  'keys:models': (providerId: string) => Promise<KeyModelsResult>
   'keys:status': () => Promise<KeysStatus>
   'secrets:set': (req: SecretSetRequest) => Promise<KeySetResult>
   'secrets:delete': (id: SecretId) => Promise<void>
@@ -182,9 +192,11 @@ export const IpcRequestSchemas = {
   'approvals:list': NoArgument,
   'approvals:respond': ApprovalResponseSchema,
   'audit:list': NoArgument,
+  'jobs:progressLog': NoArgument,
   'feature:call': FeatureCallRequestSchema,
   'keys:set': KeySetRequestSchema,
   'keys:test': KeyTestRequestSchema,
+  'keys:models': z.string(),
   'keys:status': NoArgument,
   'secrets:set': SecretSetRequestSchema,
   'secrets:delete': SecretIdSchema,

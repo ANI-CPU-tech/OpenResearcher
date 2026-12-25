@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { APP_SETTING_HELP, SECRET_HELP } from '@libre/contracts'
-import { createFakeModel, testProviderKey } from '@libre/core'
+import { createFakeModel, listProviderModels, testProviderKey } from '@libre/core'
 import { DOCKER_HELP_URLS } from '@libre/feature-experiments/help'
 import {
   app,
@@ -14,12 +14,15 @@ import {
   session,
   shell,
 } from 'electron'
-import { checkProjectFolder } from '../shared/projectFolder'
+import { checkProjectFolder, projectDirFor } from '../shared/projectFolder'
 import type { WorkerInit } from '../shared/protocol'
+import { PROVIDER_KEY_PAGES } from '../shared/providerPresets'
 import { APP_PAGE, APP_SCHEME, createAppHandler } from './appProtocol'
 import { readFlags } from './flags'
 import { createIpcRouter, registerIpc } from './ipc'
+import { linuxPasswordStore } from './keyring'
 import { appName } from './profile'
+import { createProgressLog } from './progressLog'
 import { createSettingsStore } from './settings'
 import { startUpdates } from './updater'
 import { createDesktopVault } from './vault'
@@ -32,6 +35,14 @@ app.setName(appName(app.isPackaged))
 if (!app.commandLine.hasSwitch('user-data-dir')) {
   app.setPath('userData', path.join(app.getPath('appData'), app.getName()))
 }
+
+// Must be set before the app is ready, when safeStorage picks its key store. See keyring.ts.
+const passwordStore = linuxPasswordStore({
+  platform: process.platform,
+  env: process.env,
+  hasSwitch: app.commandLine.hasSwitch('password-store'),
+})
+if (passwordStore) app.commandLine.appendSwitch('password-store', passwordStore)
 
 const outDir = path.join(import.meta.dirname, '..')
 const flags = readFlags(process.env, app.isPackaged)
@@ -84,6 +95,7 @@ const helpPages = new Set([
     h.url ? [h.url] : [],
   ),
   ...DOCKER_HELP_URLS,
+  ...PROVIDER_KEY_PAGES,
 ])
 
 function lockDownPages(): void {
@@ -132,7 +144,6 @@ async function main(): Promise<void> {
     packaged: app.isPackaged,
     resourcesPath: process.resourcesPath,
     packagesDir: path.join(outDir, '../../../packages'),
-    fakePorts: flags.fakePorts,
     fakeModels: flags.fakeModels,
     dataDir: path.join(userData, 'data'),
     testModule: flags.testModule
@@ -142,11 +153,15 @@ async function main(): Promise<void> {
         }
       : null,
   }
+  const progressLog = createProgressLog()
   const worker = createWorkerHost({
     spawn: () => spawnWorker(path.join(import.meta.dirname, 'worker.js'), init),
     getSettings: settings.get,
     getKey: vault.get,
-    onEvent: (channel, payload) => window?.webContents.send(channel, payload),
+    onEvent: (channel, payload) => {
+      progressLog.record(channel, payload)
+      window?.webContents.send(channel, payload)
+    },
     checkTarget: checkProjectFolder,
     onError: showError,
   })
@@ -155,6 +170,8 @@ async function main(): Promise<void> {
     vault,
     settings,
     worker,
+    projectDir: projectDirFor,
+    progressLog: progressLog.all,
     async pickDir() {
       const options = { properties: ['openDirectory' as const, 'createDirectory' as const] }
       const result = await (window
@@ -169,6 +186,10 @@ async function main(): Promise<void> {
         modelId,
         flags.fakeModels ? { model: createFakeModel() } : undefined,
       ),
+    listModels: (provider, key) =>
+      flags.fakeModels
+        ? Promise.resolve({ ok: true as const, models: ['fake-small', 'fake-large'] })
+        : listProviderModels(provider, key),
   })
   registerIpc(ipcMain, router, isTrustedSender)
 
@@ -194,7 +215,20 @@ async function main(): Promise<void> {
   })
 
   if (flags.e2eProjectDir) await openTestProject(flags.e2eProjectDir)
+  else await reopenLastProject()
   createWindow()
+
+  // The researcher comes back to the project they left, and its paused jobs continue. A project
+  // that moved or no longer opens is skipped: the Assistant then offers the recent list.
+  async function reopenLastProject(): Promise<void> {
+    const last = settings.recent()[0]
+    if (!last || !existsSync(path.join(last.dir, 'project.sqlite'))) return
+    try {
+      await router.handle('project:open', { dir: last.dir })
+    } catch (e) {
+      console.warn(`Could not reopen the last project: ${e instanceof Error ? e.message : e}`)
+    }
+  }
 
   async function openTestProject(dir: string): Promise<void> {
     if (existsSync(path.join(dir, 'project.sqlite'))) await router.handle('project:open', { dir })

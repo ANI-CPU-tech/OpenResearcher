@@ -4,10 +4,10 @@ This is a text copy of the project's requirements document, [`LibreResearcher.pd
 
 Two kinds of notes are added:
 
-- **Built by** lines say which package owns each section. See [team/ownership.md](team/ownership.md).
+- **Code** lines say which package holds each section.
 - **As built** notes say where the code today differs from the PDF, or how far it has got. The PDF text is left as it was.
 
-**How far has the project got?** Only the walking skeleton exists. The window opens, the background worker runs, each feature package has a demo job (enqueue, progress, approval, audit entry), and CI and release workflows are in place. The agents, checks, tools and everything else in the PDF are still to be built. The plan for each person is in [plan/](plan/roadmap.md).
+**How far has the project got?** Every step of the flow has code and tests: the eight agents, the six checks, the four built-in tools, the eight scholarly sources, on-device processing, experiments in Docker, export and Zotero. What is still to do is trying it for real: a full run with real keys, the installers and Docker on real Macs and Windows computers, and signing. See "The full flow" at the end.
 
 ---
 
@@ -76,13 +76,13 @@ The big dashed box is the researcher's computer, and everything inside it runs l
 8. **Draft.** The drafting agent writes section by section, with every claim tied to a passage and every number tied to a run.
 9. **Check.** Every claim goes through the checks. Failures are highlighted in the editor for the researcher to fix.
 10. **Review.** The mock reviewers critique the draft against the venue's criteria and send weak spots back to earlier steps.
-11. **Final checks and export.** Similarity, venue rules, DOI checks and the AI-use statement run, then Pandoc exports the paper.
+11. **Final checks and export.** Similarity, venue rules, DOI checks and the AI-use statement run, then Pandoc exports the paper. The exported paper leaves the AI-use statement out, and its search methodology does not mention AI; the researcher copies the statement from the app into the venue's form when the venue asks for one.
 
 ---
 
 ## 1. Desktop app (Electron)
 
-*Built by: P1 for the shell and screens (`apps/desktop`, `packages/ui`). P3 for the manuscript editor (`packages/feature-writing`). P2 for the PDF viewer (`packages/feature-literature`).*
+*Code: the shell and screens in `apps/desktop` and `packages/ui`, the manuscript editor in `packages/feature-writing`, the PDF viewer in `packages/feature-literature`.*
 
 This is the only thing the researcher installs and the only part they interact with.
 
@@ -99,18 +99,19 @@ This is the only thing the researcher installs and the only part they interact w
 
 **As built.**
 
-- Electron: the shell, window, hidden worker and typed IPC exist. Auto-update (`electron-updater`) is wired and runs only in a packaged app. It has never been tried against a real release. Installers are unsigned.
-- React + Vite: the shell has Projects, Jobs, Approvals and Settings screens, plus the nav entries of the four feature packages. The experiment log is built (Experiments screen). Chat, paper list and evidence table are not built here.
-- TipTap and PDF.js are installed in `feature-writing` and `feature-literature`. Neither is used yet.
-- Drizzle: each package has its own schema, config and migrations. See [team/workflow.md](team/workflow.md).
+- Electron: the shell, window, hidden worker and typed IPC exist. Auto-update (`electron-updater`) is wired and runs only in a packaged app. It has never been tried against a real release. Installers are unsigned unless the release has signing secrets. The packaged app switches off `RunAsNode`, `NODE_OPTIONS` and the inspector, and loads only from a checked `app.asar` (`electronFuses`).
+- React + Vite: the shell has the Assistant, Projects, Jobs, Approvals and Settings screens, plus the nav entries of the four feature packages.
+- The **Assistant** (`apps/desktop/src/renderer/assistant/`) is the first screen. With no project open, the first message is the topic: the assistant suggests a name, asks for a folder and starts the project with its plan. A folder that already holds other files, such as Downloads, gets a new folder inside it named after the project (`projectDirFor` in `src/shared/projectFolder.ts`). In a project, one thread shows the library chat (`literature.chat`, with sources), every top-level job as a task row with its live steps, and every approval as a card answered in place (plan and screening with one click; the others link to their screen). `/` lists commands that start jobs or open screens (`/plan`, `/screen`, `/gaps`, `/draft`, `/experiment`, `/review`, `/check`, `/zotero-import`, `/zotero-push`, and screens such as `/evidence`); `@` adds a paper to a question. A "Next step" card reads the areas' queries and offers the one thing to do now. If no model is connected, the thread starts with a "Connect a model" card. The chat primitives (`PromptBar`, `AgentTask`, `AssistantMessage`, `SuggestionCard`, `Shimmer`) are in `@libre/ui`. Every approval is answered in the thread: an area can give its own view of an approval (`FeatureUI.approvals`), and the Assistant and the Inbox use it, with the raw JSON a click away. Ideas shows the debated gaps as a recommendation card with a score meter; Experiments shows the setup (metric, limits, network, data, notes and the three scripts) and also lists a pending setup on its own screen; Writing shows the reviewers' points as a checklist and the submission sign-off. A step bar under the project name shows the flow (plan, search, read PDFs, screen, evidence, gap, experiment, draft, review, final checks, export) as done, running, now or later. The library's sources show as context cards. Ctrl/Cmd+K opens a search over screens, agent commands, recent projects and the theme. In the editor, selecting text offers "Find support" (the library's best passages for it) and "Ask the library". The paper list, screening, evidence table and the library chat ("Ask the library") are in `feature-literature`; gaps and argument maps in `feature-ideas`; the editor, reviews and submission screens in `feature-writing`; the experiment log in `feature-experiments`.
+- TipTap is the editor in `feature-writing`; PDF.js shows papers in `feature-literature`, opened at the cited passage.
+- Drizzle: each package has its own schema, config and migrations. See `CLAUDE.md`.
 - The window gets its page from `app://libre/`, so it cannot read files of the computer. A screen gets project files only as bytes, through a query.
-- Zod and every shared type live in `packages/contracts`. See [team/contracts.md](team/contracts.md).
-- Vercel AI SDK: `ai` is version 7. Use `generateText` with `Output.object` for structured output, because `generateObject` is deprecated in this version.
-- Key vault: keys are stored in the app's own data folder through Electron `safeStorage`. On Linux without a keyring, safeStorage falls back to storing keys without real encryption (`basic_text`). The app then warns and asks before storing a key. API keys are hidden only in error messages. Source keys (CORE, Semantic Scholar, Zotero) are in the same vault, and are also removed from what jobs and queries save or show through their context. A server that echoes a key inside a successful answer would not be caught.
+- Zod and every shared type live in `packages/contracts`.
+- Vercel AI SDK: `ai` is version 7. Use `generateText` with `Output.object` for structured output, because `generateObject` is deprecated in this version. The library chat uses `streamText` with `Output.object` instead, and sends the answer written so far as progress (`{ draft }`), so the Assistant shows the words as the model writes them.
+- Key vault: keys are stored in the app's own data folder through Electron `safeStorage`. On Linux without a keyring, safeStorage falls back to storing keys without real encryption (`basic_text`). Electron finds the keyring only on desktops it knows (GNOME, KDE…); on others, such as Hyprland or Sway, the app asks for the Secret Service itself (`src/main/keyring.ts`), so gnome-keyring or KWallet is used when running. The app then warns and asks before storing a key. API keys are hidden only in error messages. Source keys (CORE, Semantic Scholar, Zotero) are in the same vault, and are also removed from what jobs and queries save or show through their context. A server that echoes a key inside a successful answer would not be caught.
 
 ## 2. Export
 
-*Built by: P3 (`packages/feature-writing`).*
+*Code: `packages/feature-writing`.*
 
 Export turns the finished, checked manuscript into the files a venue accepts. It runs only after the submission checks pass and the researcher signs off.
 
@@ -120,11 +121,18 @@ Export turns the finished, checked manuscript into the files a venue accepts. It
 | BibTeX / CSL | Standard reference file formats | The reference list is written from stored paper records, never from model text |
 | Zotero API | Zotero's free web API | Syncs the project's references into the researcher's Zotero library, and imports papers they already have there |
 
-**As built.** Nothing yet. The `submission` approval kind exists in contracts.
+**As built.** `writing.export` in `feature-writing`.
+
+- It runs only when the newest final checks passed and still match the manuscript (any saved edit makes them stale), and then only after the `submission` approval, where the researcher confirms they read the manuscript and take responsibility for it.
+- Pandoc 3.14 and, for PDF, Typst 0.15.1 are downloaded on the first export into the app's data folder, pinned by version, size and SHA-256 (`src/export/tools.ts`). PDF goes through Typst, so no LaTeX install is needed. Word uses citeproc with the venue's CSL style (six styles, pinned to one commit of the CSL repository). LaTeX uses the venue's document class with natbib and a `.bib` file.
+- References are made only from paper records (`src/export/bibtex.ts`), for the papers that the claims' passages belong to. A double-blind paper gets "Anonymous authors".
+- Files go to `exports/<date>-<format>/` in the project folder, with the Markdown source, `.bib`, CSL JSON and the style next to the output. The Submission screen saves them where the researcher wants.
+- Zotero (`writing.zotero`): push adds the cited (or all included) papers to the researcher's library, skipping those already there by DOI or title, in batches of 50 with a write token so a restart never adds twice; pull imports the library's items through `literature.importPapers`, which processes their PDFs. The key goes only into the `Zotero-API-Key` header.
+- Not tried with real Pandoc output yet: the tests use a stand-in for Pandoc.
 
 ## 3. Model providers (your API keys)
 
-*Built by: P1 (`packages/core` model registry, `apps/desktop` settings screen).*
+*Code: the model registry in `packages/core`, the settings screen in `apps/desktop`.*
 
 This is the only place prompts leave the computer. The researcher brings their own keys.
 
@@ -138,13 +146,15 @@ The settings screen says plainly that prompts, including unpublished ideas, go t
 **As built.**
 
 - Provider kinds are `openai`, `anthropic`, `google` and `openai-compatible`.
-- The Settings screen has a "Test" button for each key. It runs when the researcher presses it, not automatically when the key is added. The test needs a model name.
+- Settings show one card per provider, with its own key field and "Test" button. A key belongs to a provider, not to an agent. One click adds a preset (`apps/desktop/src/shared/providerPresets.ts`). Free ones come first and are marked: OpenRouter (its `:free` models are offered first), Groq, Google Gemini, Cerebras, Mistral, and the local servers Ollama and LM Studio. Then the paid OpenAI and Anthropic, and any OpenAI-compatible server. A local server needs no key: connecting stores a placeholder (`no-key-needed`), so it counts as set up everywhere. The first-run "Connect a model" card uses the same presets: provider, key, then a model from the provider's own list.
+- A key is tested right after it is saved, when a model is known; "Test" runs it again.
+- Models are picked from the provider's own list (`keys:models`, which asks the provider's `/models` endpoint with the stored key and returns only model names). Typing a name still works. One default model serves every agent; any agent can get its own, and the claim checker always picks two.
 - Settings carry the privacy note and the "two families for the claim checker" note.
 - `LR_FAKE_MODELS=1` gives every agent an offline fake model that needs no key (development builds only).
 
 ## 4. Background worker
 
-*Built by: P1 (`packages/core`, `apps/desktop/src/worker`).*
+*Code: `packages/core`, `apps/desktop/src/worker`.*
 
 The background worker runs every long job outside the visible window, so the app never freezes. It's an Electron background process, not a server.
 
@@ -160,14 +170,14 @@ Before every model call, the worker also assembles the agent's context from the 
 **As built.**
 
 - The queue, approvals, retries, limits and progress all exist and are tested. The worker is an Electron `utilityProcess`.
-- Up to 3 jobs run at the same time, in one thread. The researcher sets 1 to 8 in Settings (`jobConcurrency`). Rules for handlers: [team/writing-jobs.md](team/writing-jobs.md#jobs-run-at-the-same-time).
+- Up to 3 jobs run at the same time, in one thread. The researcher sets 1 to 8 in Settings (`jobConcurrency`). Rules for handlers are in `CLAUDE.md`.
 - Retries: 3 attempts, waiting 0.5 s, then 1 s. Default limits: 200 steps per job (counted across retries and replays) and 30 minutes per run.
-- A handler is run again from the start after each approval. Rules for writing handlers: [team/writing-jobs.md](team/writing-jobs.md).
+- A handler is run again from the start after each approval.
 - Context assembly is `assembleContext` in `@libre/core`.
 
 ## 5. Experiments (set up on first run)
 
-*Built by: P1 (`packages/feature-experiments`).*
+*Code: `packages/feature-experiments`.*
 
 This is where the experiment agent's code actually runs. Nothing is installed until the researcher first presses Run experiment.
 
@@ -188,7 +198,7 @@ Two limits: Docker can't use the GPU on macOS, and large experiments may need a 
 
 ## 6. Agents
 
-*Built by: P2 for agents 1, 2 and 3. P3 for agents 4, 5, 7 and 8. P1 for agent 6.*
+*Code: agents 1, 2 and 3 in `packages/feature-literature`; agents 4 and 5 in `packages/feature-ideas`; agents 7 and 8 in `packages/feature-writing`; agent 6 in `packages/feature-experiments`.*
 
 The agents do the work that needs judgment. Each one is a prompt plus a Zod output shape, not a separate program. They never talk to each other directly: each reads its inputs from the database and writes structured results back.
 
@@ -203,17 +213,27 @@ The agents do the work that needs judgment. Each one is a prompt plus a Zod outp
 | 7 | Drafting | Gap, evidence table, runs, venue structure | Sections where every claim carries a passage ID and every number a run ID | Through the editor |
 | 8 | Mock reviewers | Draft, venue review criteria | Reviews from several reviewer agents plus an area chair; weak points sent back to agents 2, 6 or 7 | Yes, which to act on |
 
-**As built.** The experiment agent (6) is built in `feature-experiments` (see section 5). Of the others, see each owner's package. Contracts has an input and output schema for each one (`agents.ts`), and an agent id for each. There is a ninth id, `claimChecker`, because the claim checker needs its own model assignment. The approval kinds are `plan`, `screened_papers`, `chosen_gap`, `experiment_setup`, `submission` and `generic`.
+**As built.** All eight are built: 1–3 in `feature-literature` (`literature.plan`, `literature.research`, `literature.screen`), 4 and 5 in `feature-ideas` (`ideas.findGaps`, `ideas.debate`), 6 in `feature-experiments` (see section 5), 7 and 8 in `feature-writing` (`writing.draft`, `writing.review`).
+
+- Gap finder: every model assigned to `gapFinder` proposes gaps from the confirmed evidence table, citing passage ids; ids the model was not shown are dropped, and a gap with no evidence left is dropped. Then each model scores the gaps under shuffled labels (G1, G2…), so no model knows which gaps are its own. The top three go to the debate.
+- Idea debate: an advocate, a skeptic (who attacks the advocate's points) and a novelty checker, who searches the sources again for prior work. The result is an argument map per gap; the researcher picks a gap through the `chosen_gap` approval or later on the Ideas screen.
+- Drafting writes the venue's sections as blocks: a "claim" must cite passage or run ids, connecting "text" may not contain numbers. Unshown ids are dropped, untraced numbers become `[VALUE: verify]`, the text stays highlighted as AI text until accepted, and every claim is checked.
+- Mock reviewers: at least three reviewers (by persona, or by model when more are assigned) and an area chair. The researcher picks points through a `generic` approval; each goes to `literature.research`, `experiments.experiment` or `writing.draft`.
+- In fake mode the models answer plain text, so these agents fail with a clear error; their tests use scripted fakes.
+- Small free models often answer in a slightly wrong shape. So the schema a model answers is loose (plain strings for ids, kinds and routes, such as `"attacks": "1"` or `"Include"`), and the job keeps only what makes sense: ids it showed, known kinds, at most so many items. A call whose answer still has the wrong shape is asked once more (`retryOnBadShape` in `@libre/core`). After that: a screening batch splits in half and a single paper that still fails stays undecided; a debater that still fails is left out of that gap's map. A failed job's error names the field that was wrong (`describeModelError`), such as `arguments: expected array, received undefined`, and never quotes the model's text.
+- Screening takes the 100 most relevant undecided papers per run (`SCREEN_PER_RUN`) and says how many wait for the next run.
+
+Contracts has an input and output schema for each one (`agents.ts`), and an agent id for each. Contracts has an input and output schema for each one (`agents.ts`), and an agent id for each. There is a ninth id, `claimChecker`, because the claim checker needs its own model assignment. The approval kinds are `plan`, `screened_papers`, `chosen_gap`, `experiment_setup`, `submission` and `generic`.
 
 ## 7. Checks
 
-*Built by: P3 (`packages/feature-writing`), except where the section says otherwise.*
+*Code: `packages/feature-writing`, except where the section says otherwise.*
 
 The checks are the quality gate between the agents and the manuscript. Anything that fails is highlighted in the editor for the researcher to fix or delete.
 
 Run on every claim, and again after every edit:
 
-- **Claim checker.** Every cited ID must exist. Then two API models from different families each judge whether the passage supports the claim. Both must agree; otherwise the claim is flagged "unsure."
+- **Claim checker.** Every cited ID must exist. Then two API models from different families each judge whether the passage supports the claim. Both must agree; otherwise the claim is flagged "unsure." A claim about the project's own results cites experiment runs; the two models then read each run written out as text (its metrics and its change to the method), as `runAsPassage` in `checks/verifyClaim.ts` does.
 - **Quote match.** Quoted text must match the source exactly, character for character.
 - **Numbers match.** Every number must trace to a logged run or to a passage containing it. Otherwise it becomes a placeholder like `[VALUE: verify]`.
 
@@ -223,11 +243,18 @@ Run before export:
 - **Similarity.** Compares the draft with every collected paper, using exact word overlap to catch copied phrasing and embeddings to catch close paraphrase. It covers the project's papers, not the whole web the way iThenticate does, and the app says so.
 - **Venue rules.** Checks the template, page and word limits, required sections, citation style, double-blind anonymization, and the AI-use statement.
 
-**As built.** No check is built. `CheckResult` in contracts names the six checks. The claim checker needs two models of different families. Settings that give the claim checker two models of the same family are refused (`ModelAssignmentsSchema`). `feature-writing` has a helper, `loadClaimPassages`, that reads passages through the passages port.
+**As built.** All six are built in `feature-writing`.
+
+- Claim, quote and numbers checks run as `writing.verifyClaim` after every save and every draft. The claim checker needs two models of different families (`ModelAssignmentsSchema` refuses one family); with one model, a fake, or a disagreement, the claim is "unsure".
+- Each claim-checker model answers `{"supports": false, "rationale": "..."}`. A clear word counts too ("yes", "unsupported", or the field named `supported` or `verdict`), but a verdict with no reason does not: that model's answer is then unclear and the claim stays unsure. Each try gets 60 seconds. A rate limit waits as long as the server asks, or 15, 30, then 60 seconds (`waitOnRateLimit` in `@libre/core`), because free tiers allow only a few calls a minute and three claims are checked at once. Every model call that asks for JSON says "JSON" in its prompt (`jsonHint` in the model registry), since Groq refuses JSON mode otherwise.
+- `writing.finalChecks` runs the claim check over the whole manuscript (every claim must be supported), the DOI check (Crossref `/works/<doi>`, title and year must match, year off by one allowed; a DOI unknown to Crossref is checked at doi.org; a paper without a DOI is searched by title, and an arXiv or PubMed paper without one passes with a note), similarity (shared 8-word runs outside quotation marks, and embeddings with cosine at least 0.9 plus half the words shared) and the venue rules (required sections, word limit, estimated pages, double-blind wording, the AI-use statement, leftover `[VALUE: verify]`).
+- References come only from cited passages, so every reference is cited by construction.
+- The citation style is applied by the export, not checked. The page count is estimated from words per page of the template; the screen says to check the exported PDF.
+- `test/citation-accuracy.test.ts` is a fixed set of cases the checks must answer correctly. CI runs it as its own step.
 
 ## 8. Built-in tools (plain functions)
 
-*Built by: P2 for paper search, citation chase and library search. P3 for verify.*
+*Code: paper search, citation chase and library search in `packages/feature-literature`; verify in `packages/feature-writing`.*
 
 These are the agents' only way to reach data. They're ordinary TypeScript functions the agents call through the Vercel AI SDK, with no MCP and no separate server. All the safety rules live inside them.
 
@@ -236,11 +263,11 @@ These are the agents' only way to reach data. They're ordinary TypeScript functi
 - **Library search.** Searches stored passages using keyword search (SQLite FTS5) plus meaning search (sqlite-vec), then reranks. Each result carries its passage ID, so agents can only cite what they were shown.
 - **Verify.** Runs the claim checker on one claim. Agents check their own work with it, and the editor runs it when the researcher edits a claim.
 
-**As built.** A feature package returns its tools from `FeatureModule.tools`. No tool is built yet.
+**As built.** Paper search and citation chase are in `feature-literature/src/tools/`; library search is the passages port (`searchPassages`: FTS5 plus sqlite-vec, then the reranker); verify is `feature-writing/src/tools/verify.ts`. A feature package returns its tools from `FeatureModule.tools`.
 
 ## 9. Scholarly sources
 
-*Built by: P2 (`packages/feature-literature`).*
+*Code: `packages/feature-literature`.*
 
 These are the eight free scholarly APIs, searched in parallel.
 
@@ -263,11 +290,11 @@ How fetching works, in five stages:
 4. Get the full text legally, trying arXiv, PubMed Central, Unpaywall, Semantic Scholar and OpenAlex links, then CORE.
 5. Process the PDF on the laptop and store its passages.
 
-**As built.** The source names are `SourceId` in contracts, and `paperDedupKey()` implements the merge rule of stage 2. No source client exists yet.
+**As built.** All eight clients are in `feature-literature/src/sources/`, with rate limits, a ten-minute cache and up to two retries after HTTP 429 or 503 (`http.ts`; it waits as long as Retry-After asks, up to 10 seconds). A source that fails is named in the job's progress and in the `research.done` audit entry, such as "dblp sent a web page instead of search results; it may be blocking automated searches" or "core refused the request (HTTP 401). Check its key in Settings". Papers outside the approved years, and papers with no year when a range is set, are dropped, from the search and from the citation chase. The chase keeps, per paper, the 15 references and 15 citing papers that best match the sub-question. `paperDedupKey()` implements the merge rule of stage 2. Papers the researcher already has (such as their Zotero library) come in through `literature.importPapers`.
 
 ## 10. On-device processing
 
-*Built by: P2 (`packages/feature-literature`). P1 supplies the Python bootstrap that Docling needs.*
+*Code: `packages/feature-literature`. The Python bootstrap that Docling needs is in `packages/core`.*
 
 This turns downloaded papers into citable passages on the laptop. No paper text is sent to an AI provider for this step.
 
@@ -280,11 +307,17 @@ This turns downloaded papers into citable passages on the laptop. No paper text 
 | Reranker | A small model run with transformers.js re-orders search results so agents see the best 8–15 passages |
 | Screening ranker | A simple TypeScript model that learns from include/exclude decisions and moves likely-relevant papers to the top |
 
-**As built.** Nothing yet. `Passage` has `page`, `bbox` and `hiddenTextFlag`, and the passages port never returns a flagged passage. `@huggingface/transformers` loads in development and in the packaged Linux app. The blocked install scripts of `onnxruntime-node` and `protobufjs` are not needed for that. PDF.js draws pages under the window's security rules.
+**As built.** `literature.process` in `feature-literature`.
+
+- "Process PDFs" takes the most relevant papers that have not been tried. A paper with no free PDF stays failed and is not tried again, so each run moves on; adding its PDF by hand processes it.
+- Docling 2.15 installs once per data folder before the first paper (on Linux with the CPU-only torch, so no CUDA libraries), outside each paper's time limit. Each paper gets 5 minutes in Docling and then falls back to PDF.js. The job may run 2 hours. Why a paper failed is kept on the paper (`pdf_error`), without URLs.
+- The hidden-text check reads each glyph's drawing state from PDF.js: invisible render modes, white or near-background colour, tiny size, and text off the page. A passage is hidden when its box overlaps hidden text, or when it repeats four hidden words in a row. An image page whose text is all invisible is treated as an OCR text layer, not planted text. The passages port never returns a flagged passage.
+- The embedder and reranker run through transformers.js in their own worker thread (`localModelThread`), so screens stay responsive. The reranker scores 8 pairs per call.
+- Not re-measured on a real library since the hidden-text fixes.
 
 ## 11. Local storage (the shared memory)
 
-*Built by: P1 (`packages/core`). Each package owns its own tables.*
+*Code: `packages/core`. Each package keeps its own tables.*
 
 This holds the whole project, and it's also the agents' shared memory. Models remember nothing between calls, so agents share what they know only through this database.
 
@@ -304,7 +337,7 @@ This holds the whole project, and it's also the agents' shared memory. Models re
 
 ## 12. GitHub (open source)
 
-*Built by: P1 (`.github/`, `apps/desktop/electron-builder.yml`).*
+*Code: `.github/`, `apps/desktop/electron-builder.yml`.*
 
 GitHub hosts the open-source project and delivers the app, and it's free for public repositories.
 
@@ -316,10 +349,11 @@ Unsigned installers work but show a warning. SignPath Foundation offers free Win
 
 **As built.**
 
-- `ci.yml` runs install, lint, typecheck, test and build on Ubuntu, Windows and macOS, and the end-to-end test on Ubuntu. No citation-accuracy tests exist yet.
-- `release.yml` runs on a tag such as `v0.1.0`. It checks the tag matches the app version, runs the same checks, then builds installers on all three systems into one **draft** release. A person publishes the draft by hand.
-- Installers: NSIS (Windows), dmg (macOS, built for the runner's chip only), AppImage and deb (Linux).
-- None of the GitHub workflows has run on GitHub yet. See [team/workflow.md](team/workflow.md) for the limits.
+- `ci.yml` runs install, lint, typecheck, test, the citation-accuracy tests (as their own step) and build on Ubuntu, Windows and macOS, and the end-to-end test on Ubuntu.
+- `release.yml` runs on a tag such as `v0.1.0`. It checks the tag matches the app version, runs the same checks, then builds installers into one **draft** release. A person publishes the draft by hand.
+- Installers: NSIS (Windows), two dmgs (macOS: Apple silicon and Intel, each on its own runner), AppImage and deb (Linux).
+- Signing runs only when its secrets exist: Developer ID signing and notarization on macOS, SignPath on Windows (then `scripts/update-latest-yml.mjs` fixes the updater's hash).
+- None of the GitHub workflows has run on GitHub yet.
 - `experiment-image.yml` publishes the experiment image to the container registry (amd64 and arm64). It has not run on GitHub yet. The package must be made public once after the first publish.
 
 ---
@@ -340,4 +374,4 @@ Unsigned installers work but show a warning. SignPath Foundation offers free Win
 12. **Final checks.** Similarity, DOI and venue rules run, and the AI-use statement is generated.
 13. **Export.** Pandoc produces the final file, and references sync to Zotero.
 
-**As built.** Steps 1 and 2 partly work: keys can be stored and a project can be created. The planner and every later step are still to be built. Where each step is built, and when, is in [plan/roadmap.md](plan/roadmap.md).
+**As built.** Every step has code and tests with fake models and fake ports, and the e2e tests run the areas together on real ports. Still to do before calling it finished: a full run with real keys (the last real-key run stopped at step 5 before finding 9 was fixed), trying the installers, Docker and keyrings on real Macs and Windows computers, a real export through Pandoc, and signing (which needs the certificates).

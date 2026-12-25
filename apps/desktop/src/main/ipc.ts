@@ -1,8 +1,10 @@
 import {
   INVOKE_CHANNELS,
+  type IpcEvents,
   type IpcInvoke,
   type IpcInvokeChannel,
   IpcRequestSchemas,
+  type KeyModelsResult,
   type KeyTestResult,
   type Project,
   type ProjectCreateRequest,
@@ -29,6 +31,11 @@ export interface IpcRouterDeps {
   }
   pickDir(): Promise<string | null>
   testKey(provider: ProviderConfig, key: string, modelId: string): Promise<KeyTestResult>
+  listModels(provider: ProviderConfig, key: string): Promise<KeyModelsResult>
+  /** The folder a new project really goes in, such as a subfolder of a busy folder. */
+  projectDir?(dir: string, name: string): string
+  /** The newest progress messages of each job, kept in main (see `createProgressLog`). */
+  progressLog?(): Record<string, Array<IpcEvents['jobs:progress']>>
 }
 
 export interface IpcRouter {
@@ -52,8 +59,9 @@ export function createIpcRouter(deps: IpcRouterDeps): IpcRouter {
   // A channel may be in the contract before it is handled here. It answers "not available yet".
   const handlers: Partial<IpcInvoke> = {
     'project:create': async (req) => {
-      const project = await worker.create(req)
-      settings.addRecent({ dir: req.dir, name: project.name })
+      const dir = deps.projectDir?.(req.dir, req.name) ?? req.dir
+      const project = await worker.create({ ...req, dir })
+      settings.addRecent({ dir, name: project.name })
       return project
     },
     'project:open': async (req) => {
@@ -70,6 +78,7 @@ export function createIpcRouter(deps: IpcRouterDeps): IpcRouter {
     'approvals:list': forward('approvals:list'),
     'approvals:respond': forward('approvals:respond'),
     'audit:list': forward('audit:list'),
+    'jobs:progressLog': async () => deps.progressLog?.() ?? {},
     'feature:call': forward('feature:call'),
     'keys:set': async ({ providerId, key, allowWeak }) => {
       if (!provider(providerId)) {
@@ -85,6 +94,14 @@ export function createIpcRouter(deps: IpcRouterDeps): IpcRouter {
       const key = vault.get(providerId)
       if (key === null) return { ok: false, error: 'No key is stored for this provider.' }
       return deps.testKey(cfg, key, modelId)
+    },
+    'keys:models': async (providerId) => {
+      const cfg = provider(providerId)
+      if (!cfg) return { ok: false, error: `Provider "${providerId}" is not in settings.` }
+      // A local server such as Ollama needs no key.
+      const key = vault.get(providerId) ?? (cfg.kind === 'openai-compatible' ? '' : null)
+      if (key === null) return { ok: false, error: 'No key is stored for this provider.' }
+      return deps.listModels(cfg, key)
     },
     'keys:status': async () => {
       const stored = new Set(vault.status().map((k) => k.providerId))

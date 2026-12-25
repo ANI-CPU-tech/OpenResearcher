@@ -11,7 +11,7 @@ let page: Page
 let projectDir: string
 
 /** The app gets its own profile, so it never touches real settings, keys or the system keyring. */
-async function launch(opts: { fakePorts: boolean } = { fakePorts: true }): Promise<void> {
+async function launch(): Promise<void> {
   const env: Record<string, string> = {}
   for (const [k, v] of Object.entries(process.env)) if (v !== undefined) env[k] = v
   // The test runner may itself be Electron-as-Node; the app must start as a real Electron app.
@@ -25,7 +25,6 @@ async function launch(opts: { fakePorts: boolean } = { fakePorts: true }): Promi
     cwd: desktopDir,
     env: {
       ...env,
-      LR_FAKE_PORTS: opts.fakePorts ? '1' : '',
       LR_FAKE_MODELS: '1',
       // Jobs and queries of the app's own test module, so this file needs no area's code.
       LR_TEST_MODULE: '1',
@@ -87,7 +86,7 @@ test('demo job runs through approval and audit', async () => {
 
   await nav('/jobs').click()
   const job = page.getByRole('article', { name: 'test.demo' })
-  await expect(job.getByText('succeeded')).toBeVisible()
+  await expect(job.getByText('Done', { exact: true })).toBeVisible()
   await expect(job.getByText('starting').first()).toBeVisible()
   await expect(page.getByRole('cell', { name: 'demo.done' })).toBeVisible()
   expect(await feature('items.list')).toMatchObject([{ label: 'demo' }])
@@ -106,7 +105,7 @@ test('every screen in the navigation opens without an error', async () => {
     await links.nth(i).click()
     await expect(links.nth(i)).toHaveAttribute('aria-current', 'page')
     await expect(page.locator('main')).not.toBeEmpty()
-    await expect(page.getByText('Loading…')).toHaveCount(0)
+    await expect(page.locator('[data-lr-loading]')).toHaveCount(0)
     await expect(page.getByText('This screen failed')).toHaveCount(0)
   }
   expect(pageErrors).toEqual([])
@@ -147,17 +146,15 @@ test('feature calls: data, binary data, files, errors and change events', async 
   })
 })
 
-test('without fake ports, the areas’ own ports are used', async () => {
-  await app.close()
-  await launch({ fakePorts: false })
+test('a job starts another job, on the areas’ own ports', async () => {
   await expect(nav('/jobs')).toBeVisible()
   await startJob('test.parent', null)
   await nav('/jobs').click()
   await expect(
-    page.getByRole('article', { name: 'test.parent' }).getByText('succeeded'),
+    page.getByRole('article', { name: 'test.parent' }).getByText('Done', { exact: true }),
   ).toBeVisible()
   await expect(
-    page.getByRole('article', { name: 'test.demo' }).getByText('waiting_approval'),
+    page.getByRole('article', { name: 'test.demo' }).getByText('Waiting for you'),
   ).toBeVisible()
   expect(await feature('items.list')).toEqual([])
 })
@@ -315,12 +312,10 @@ test('a weakly stored key needs a confirmation, and never reaches files or the p
     page.getByText('Prompts, including unpublished ideas, go to the provider you choose.'),
   ).toBeVisible()
 
-  await page.getByRole('button', { name: 'Add provider' }).click()
-  await page.getByLabel('Provider name').fill('my-openai')
-  await page.getByRole('button', { name: 'Save settings' }).click()
-  await expect(page.getByText('Settings saved.')).toBeVisible()
-
-  const row = page.getByRole('group', { name: 'Key for my-openai' })
+  // A preset adds the provider at once, so its card can take the key.
+  await page.getByRole('button', { name: 'OpenAI', exact: true }).click()
+  const row = page.getByRole('region', { name: 'Provider openai' })
+  await expect(row.getByText('No key')).toBeVisible()
   await row.getByLabel('API key').fill(KEY)
   await row.getByRole('button', { name: 'Save key' }).click()
   await expect(row.getByText(/without real encryption/)).toBeVisible()
@@ -329,12 +324,23 @@ test('a weakly stored key needs a confirmation, and never reaches files or the p
   await row.getByRole('button', { name: 'Store it anyway' }).click()
   await expect(row.getByText('Key stored')).toBeVisible()
   await expect(row.getByLabel('API key')).toHaveValue('')
-  // No model name yet, so the key could not be tested by itself.
-  await expect(row.getByText(/Enter a model name and press Test/)).toBeVisible()
   await expect(page.getByRole('link', { name: 'core.ac.uk' })).toBeVisible()
   await row.getByLabel('Model to test with').fill('any')
   await row.getByRole('button', { name: 'Test' }).click()
-  await expect(row.getByText('The key works.')).toBeVisible()
+  await expect(row.getByText('The key works with any.')).toBeVisible()
+
+  // The provider's own model list fills the picker; one default serves every agent.
+  await expect(page.getByText('2 models from openai')).toBeVisible()
+  await page.getByRole('combobox', { name: 'Default model' }).fill('fake-small')
+  await page.getByRole('button', { name: 'Save models' }).click()
+  await expect(page.getByText('Models saved.')).toBeVisible()
+  expect(await invoke('settings:get')).toMatchObject({
+    providers: [{ id: 'openai', kind: 'openai', family: 'gpt' }],
+    assignments: expect.arrayContaining([
+      { agentId: 'planner', models: [{ providerId: 'openai', modelId: 'fake-small' }] },
+      { agentId: 'drafting', models: [{ providerId: 'openai', modelId: 'fake-small' }] },
+    ]),
+  })
 
   const SOURCE_KEY = 'core-e2e-secret-4343'
   const core = page.getByRole('group', { name: 'CORE API key' })
@@ -364,33 +370,41 @@ test('a weakly stored key needs a confirmation, and never reaches files or the p
   await app.close()
   await launch()
   await nav('/settings').click()
-  const again = page.getByRole('group', { name: 'Key for my-openai' })
+  const again = page.getByRole('region', { name: 'Provider openai' })
   await expect(again.getByText('Key stored')).toBeVisible()
   await again.getByLabel('Model to test with').fill('any')
   await again.getByRole('button', { name: 'Test' }).click()
-  await expect(again.getByText('The key works.')).toBeVisible()
+  await expect(again.getByText('The key works with any.')).toBeVisible()
 })
 
-test('the first run asks for a model, tests its key, and then gets out of the way', async () => {
+test('the first run asks for a model in the assistant, tests its key, and then gets out of the way', async () => {
   const KEY = 'sk-e2e-first-run-5151'
-  // A project is open (the test opens one), but no key is stored: the first run starts.
-  await expect(page.getByRole('heading', { name: 'Welcome to LibreResearcher' })).toBeVisible()
-  // A function, because a new launch gives a new page.
-  const getStarted = () => page.locator('nav[aria-label="Main"] a[href="#/welcome"]')
-  await expect(getStarted()).toBeVisible()
+  // A project is open (the test opens one), but no key is stored: the assistant asks for a model.
+  const card = () => page.getByRole('listitem', { name: 'Connect a model' })
+  await expect(card()).toBeVisible()
+  await expect(page.locator('nav[aria-label="Main"] a[href="#/assistant"]')).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
 
-  await page.getByLabel('Provider').selectOption('openai')
-  await page.getByLabel('Model name').fill('any')
-  await page.getByLabel('API key').fill(KEY)
-  await page.getByRole('button', { name: 'Save and test' }).click()
-  await page.getByRole('button', { name: 'Store it anyway' }).click()
-  await expect(page.getByText('A model with a stored key is set up')).toBeVisible()
-  await expect(getStarted()).toHaveCount(0)
+  // A free provider: Groq, with the key typed once and a model from its own list.
+  await card().locator('label', { hasText: /^Groq/ }).click()
+  await card().getByLabel('API key').fill(KEY)
+  await card().getByRole('button', { name: 'Connect Groq' }).click()
+  await card().getByRole('button', { name: 'Store it anyway' }).click()
+  await expect(card().getByLabel('Model', { exact: true })).toHaveValue('fake-small')
+  await card().getByLabel('Model', { exact: true }).fill('any')
+  await card().getByRole('button', { name: 'Use this model' }).click()
+  await expect(card()).toHaveCount(0)
+  // The assistant now offers the next step.
+  await expect(page.getByRole('listitem', { name: 'Next step' })).toBeVisible()
 
   expect(await invoke('settings:get')).toMatchObject({
-    providers: [{ id: 'openai', kind: 'openai' }],
+    providers: [
+      { id: 'groq', kind: 'openai-compatible', baseURL: 'https://api.groq.com/openai/v1' },
+    ],
     assignments: expect.arrayContaining([
-      { agentId: 'planner', models: [{ providerId: 'openai', modelId: 'any' }] },
+      { agentId: 'planner', models: [{ providerId: 'groq', modelId: 'any' }] },
     ]),
   })
   expect(await page.content()).not.toContain(KEY)
@@ -398,11 +412,28 @@ test('the first run asks for a model, tests its key, and then gets out of the wa
     expect(fs.readFileSync(path.join(tmp, 'profile', file), 'utf8')).not.toContain(KEY)
   }
 
-  // Setup is done, so the next start opens Projects.
+  // Setup is done, so the next start opens the project's conversation without the card.
   await app.close()
   await launch()
-  await expect(page.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible()
-  await expect(getStarted()).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'E2E project' })).toBeVisible()
+  await expect(card()).toHaveCount(0)
+})
+
+test('the assistant runs a slash command and shows the agent at work', async () => {
+  await expect(page.getByRole('heading', { name: 'E2E project' })).toBeVisible()
+  const box = page.getByLabel('Message')
+  await box.fill('/rev')
+  await expect(page.getByRole('listbox', { name: 'Commands' })).toBeVisible()
+  await box.press('Enter')
+  await expect(box).toHaveValue('/review ')
+  await box.press('Enter')
+  // The writing module's review job starts; with fake models it ends one way or the other.
+  // The title shows twice: in the activity list and on the working card.
+  await expect(page.getByText('Mock reviewing the draft').first()).toBeVisible()
+  await box.fill('/nothing')
+  await box.press('Escape')
+  await box.press('Enter')
+  await expect(page.getByText('There is no /nothing command.')).toBeVisible()
 })
 
 test('the worker restarts once after a crash, then reports the error', async () => {
@@ -426,7 +457,7 @@ test('the worker restarts once after a crash, then reports the error', async () 
   })
 
   await nav('/jobs').click()
-  const jobs = page.getByRole('article', { name: 'test.demo' }).getByText('waiting_approval')
+  const jobs = page.getByRole('article', { name: 'test.demo' }).getByText('Waiting for you')
   await startJob('test.demo', { label: 'one' })
   await expect(jobs).toHaveCount(1)
   const hanging = feature('hang')

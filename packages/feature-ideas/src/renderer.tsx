@@ -1,4 +1,5 @@
 import type { FeatureUI } from '@libre/contracts'
+import { ChooseGap } from './approvals/ChooseGap'
 import { Home } from './screens/Home'
 
 // Renderer entry: runs in the browser page. Never import Node modules, `@libre/core`,
@@ -8,6 +9,5 @@ export const ideasUI: FeatureUI = {
   id: 'ideas',
   nav: [{ label: 'Ideas', path: '/ideas' }],
   routes: [{ path: '/ideas', Component: Home }],
-  // Delete this line together with the demo job.
-  demo: { label: 'Ideas', type: 'ideas.demo', input: { label: 'demo' } },
+  approvals: { chosen_gap: ChooseGap },
 }

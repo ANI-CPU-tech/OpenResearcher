@@ -1,8 +1,16 @@
 import { createHash } from 'node:crypto'
-import type { AppSettings, Paper, SearchLogEntry, SecretId, SourceId } from '@libre/contracts'
+import type {
+  AppSettings,
+  Paper,
+  ProgressData,
+  SearchLogEntry,
+  SecretId,
+  SourceId,
+} from '@libre/contracts'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { savePapers } from '../db/papers'
 import { lit_SearchLog } from '../db/schema'
+import { safeReason } from '../processing/download'
 import { arxivClient } from '../sources/arxiv'
 import { coreClient } from '../sources/core'
 import { crossrefClient } from '../sources/crossref'
@@ -18,7 +26,7 @@ export interface SearchToolContext {
   secret(id: SecretId): string | null
   settings: AppSettings
   signal?: AbortSignal
-  progress?(message: string): void
+  progress?(message: string, data?: ProgressData): void
   step?(): void
   jobId?: string
 }
@@ -82,6 +90,16 @@ export function relevanceScore(paper: Pick<Paper, 'title' | 'abstract'>, query: 
   return score / (3 * terms.length)
 }
 
+/**
+ * Inside the review's years. Some sources ignore the range, or know no year (0): with a range set,
+ * those papers are left out. Exported for the citation tool.
+ */
+export function inYears(paper: { year: number }, range: { yearFrom?: number; yearTo?: number }) {
+  if (range.yearFrom !== undefined && paper.year < range.yearFrom) return false
+  if (range.yearTo !== undefined && (paper.year <= 0 || paper.year > range.yearTo)) return false
+  return true
+}
+
 function logId(jobId: string | undefined, entry: SearchLogEntry): string {
   const hash = createHash('sha1')
     .update(`${jobId ?? ''}|${entry.source}|${entry.query}|${entry.subQuestionId ?? ''}`)
@@ -112,7 +130,7 @@ export async function searchSources(
 
   const settled = await Promise.allSettled(
     clients.map(async (client) => {
-      ctx.progress?.(`Searching ${client.id} for "${req.text}"`)
+      ctx.progress?.(`Searching ${client.id} for "${req.text}"`, { source: client.id })
       try {
         return await client.search(
           {
@@ -138,7 +156,7 @@ export async function searchSources(
   settled.forEach((result, index) => {
     const client = clients[index]
     if (result.status === 'fulfilled') {
-      found.push(...result.value)
+      found.push(...result.value.filter((paper) => inYears(paper, req)))
       searchLog.push({
         source: client.id,
         query: req.text,
@@ -148,16 +166,17 @@ export async function searchSources(
       })
     } else {
       const reason = result.reason
-      errors.push({
-        source: client.id,
-        message: reason instanceof Error ? reason.message : String(reason),
-      })
+      const message = reason instanceof Error ? reason.message : String(reason)
+      errors.push({ source: client.id, message })
+      // Said where the researcher follows the job, so a failing source never looks like "0 found".
+      ctx.progress?.(`${client.id} failed: ${message}`, { source: client.id })
       searchLog.push({
         source: client.id,
         query: req.text,
         subQuestionId: req.subQuestionId,
         resultCount: 0,
         ts,
+        error: safeReason(message),
       })
     }
   })
@@ -174,6 +193,7 @@ export async function searchSources(
           resultCount: entry.resultCount,
           ts: entry.ts,
           jobId: jobId ?? null,
+          error: entry.error ?? null,
         })),
       )
       .onConflictDoNothing()

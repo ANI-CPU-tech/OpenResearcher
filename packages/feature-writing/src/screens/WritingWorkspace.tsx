@@ -8,10 +8,20 @@ import type {
   SectionId,
   SectionVersion,
 } from '@libre/contracts'
-import { Button, featureCall, invoke, useFeatureCall, useJobs } from '@libre/ui'
+import {
+  Button,
+  featureCall,
+  invoke,
+  LoadingState,
+  PageHeader,
+  useFeatureCall,
+  useJobs,
+} from '@libre/ui'
 import type { JSONContent } from '@tiptap/react'
-import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { passageLabel, runLabel } from '../cite'
 import { extractClaimsFromDoc } from '../editor/extensions'
+import { SelectionHelp } from '../editor/SelectionHelp'
 import { WritingEditor } from '../editor/WritingEditor'
 import {
   type ClaimJobState,
@@ -59,6 +69,7 @@ interface SectionDetailPaneProps {
   sectionId: SectionId
   passages: Passage[]
   runs: Run[]
+  papers: Paper[]
   latestJobStateByClaimId: ReadonlyMap<string, ClaimJobState>
   onDirtyChange(dirty: boolean): void
   onVerificationSettled(): void
@@ -68,6 +79,7 @@ function SectionDetailPane({
   sectionId,
   passages,
   runs,
+  papers,
   latestJobStateByClaimId,
   onDirtyChange,
   onVerificationSettled,
@@ -110,6 +122,7 @@ function SectionDetailPane({
 
   const passagesById = useMemo(() => new Map(passages.map((p) => [p.id, p])), [passages])
   const runsById = useMemo(() => new Map(runs.map((r) => [r.id, r])), [runs])
+  const papersById = useMemo(() => new Map(papers.map((p) => [p.id, p])), [papers])
 
   useEffect(() => {
     const claims = detail?.claims ?? []
@@ -204,16 +217,18 @@ function SectionDetailPane({
     setSaveNotice(null)
     try {
       const claims = extractClaimsFromDoc(draftDoc)
-      const saved = await featureCall<{ sectionId: SectionId; version: number }>(
-        'writing',
-        'sections.save',
-        {
-          sectionId,
-          title: trimmedTitle,
-          doc: draftDoc,
-          claims,
-        },
-      )
+      const saved = await featureCall<{
+        sectionId: SectionId
+        version: number
+        changedClaimIds?: string[]
+      }>('writing', 'sections.save', {
+        sectionId,
+        title: trimmedTitle,
+        doc: draftDoc,
+        claims,
+      })
+      // The checks run again on every claim the researcher added or edited.
+      for (const claimId of saved.changedClaimIds ?? []) void handleVerifyClaim(claimId)
       setIsDirty(false)
       setViewingVersionNumber(null)
       setDocKey(`${sectionId}:v${saved.version}`)
@@ -271,7 +286,7 @@ function SectionDetailPane({
   if (!detail) {
     return (
       <div className="wr-panel">
-        <p className="wr-muted">Loading section…</p>
+        <LoadingState label="Loading section" timer={false} />
       </div>
     )
   }
@@ -347,24 +362,27 @@ function SectionDetailPane({
           </p>
         )}
 
-        <WritingEditor
-          docKey={activeDocKey}
-          initialDoc={activeDoc}
-          editable={!isPreviewingHistory}
-          claims={detail.claims}
-          passages={passages}
-          runs={runs}
-          selectedClaimId={selectedClaimId}
-          verifyingClaimIds={verifyingClaimIds}
-          jobStatusByClaimId={jobStatusByClaimId}
-          onSelectClaim={setSelectedClaimId}
-          onVerifyClaim={(claimId) => void handleVerifyClaim(claimId)}
-          onDocChange={(nextDoc) => {
-            setDraftDoc(nextDoc)
-            setIsDirty(true)
-            setSaveNotice(null)
-          }}
-        />
+        <SelectionHelp>
+          <WritingEditor
+            docKey={activeDocKey}
+            initialDoc={activeDoc}
+            editable={!isPreviewingHistory}
+            claims={detail.claims}
+            passages={passages}
+            runs={runs}
+            papers={papers}
+            selectedClaimId={selectedClaimId}
+            verifyingClaimIds={verifyingClaimIds}
+            jobStatusByClaimId={jobStatusByClaimId}
+            onSelectClaim={setSelectedClaimId}
+            onVerifyClaim={(claimId) => void handleVerifyClaim(claimId)}
+            onDocChange={(nextDoc) => {
+              setDraftDoc(nextDoc)
+              setIsDirty(true)
+              setSaveNotice(null)
+            }}
+          />
+        </SelectionHelp>
       </section>
 
       <VerificationInspector
@@ -411,15 +429,15 @@ function SectionDetailPane({
                         const passage = passagesById.get(pid)
                         return (
                           <span key={pid} className="wr-ref-chip" title={passage?.text}>
-                            {passage ? `${pid} (p.${passage.page})` : pid}
+                            {passage ? passageLabel(passage, papersById.get(passage.paperId)) : pid}
                           </span>
                         )
                       })}
                       {claim.runIds.map((rid) => {
                         const run = runsById.get(rid)
                         return (
-                          <span key={rid} className="wr-ref-chip wr-ref-chip--run">
-                            {run ? `${rid} (${run.kept ? 'kept' : 'discarded'})` : rid}
+                          <span key={rid} className="wr-ref-chip wr-ref-chip--run" title={rid}>
+                            {run ? runLabel(run, runs) : rid}
                           </span>
                         )
                       })}
@@ -476,7 +494,18 @@ function SectionDetailPane({
   )
 }
 
-export function WritingWorkspace() {
+export function WritingWorkspace({
+  description,
+  actions,
+  summary,
+}: {
+  /** A line under the title, such as the chosen gap. */
+  description?: ReactNode
+  /** Buttons in the header, such as "Draft with AI". */
+  actions?: ReactNode
+  /** Shown between the header and the editor, such as word and claim counts. */
+  summary?: ReactNode
+} = {}) {
   const sectionsQuery = useFeatureCall<SectionSummary[]>('writing', 'sections.list', undefined, {
     topics: ['sections', 'claims'],
   })
@@ -540,25 +569,6 @@ export function WritingWorkspace() {
     setSelectedSectionId(id)
   }
 
-  const handleLoadSample = async () => {
-    setBusyAction(true)
-    setActionError(null)
-    try {
-      const res = await featureCall<{ sectionId: SectionId; seeded: boolean }>(
-        'writing',
-        'sections.seedDemo',
-      )
-      setPendingSwitchId(null)
-      setActiveDirty(false)
-      setSelectedSectionId(res.sectionId)
-      sectionsQuery.reload()
-    } catch (e) {
-      setActionError(messageOf(e))
-    } finally {
-      setBusyAction(false)
-    }
-  }
-
   const handleCreateSection = async (e: FormEvent) => {
     e.preventDefault()
     const title = newTitle.trim()
@@ -589,14 +599,16 @@ export function WritingWorkspace() {
 
   return (
     <section className="wr-workspace">
-      <header className="wr-workspace__header">
-        <h1>Writing</h1>
-        <div className="wr-workspace__actions">
-          <Button disabled={busyAction} onClick={() => void handleLoadSample()}>
-            {busyAction ? 'Loading…' : 'Load sample section'}
-          </Button>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow="Manuscript"
+        title="Writing"
+        description={
+          description ??
+          'Write the paper section by section. Every claim links to the passage or run behind it.'
+        }
+        actions={actions}
+      />
+      {summary}
 
       {actionError && (
         <p className="wr-error" role="alert">
@@ -647,9 +659,9 @@ export function WritingWorkspace() {
           </form>
 
           {sectionsQuery.loading && sections.length === 0 ? (
-            <p className="wr-muted">Loading sections…</p>
+            <LoadingState label="Loading sections" timer={false} />
           ) : sections.length === 0 ? (
-            <p className="wr-muted">No sections yet. Add one or load the sample section.</p>
+            <p className="wr-muted">No sections yet. Add one to start writing.</p>
           ) : (
             <ul className="wr-section-list">
               {sections.map((section) => (
@@ -679,6 +691,7 @@ export function WritingWorkspace() {
               sectionId={selectedSectionId}
               passages={evidenceQuery.data?.passages ?? []}
               runs={evidenceQuery.data?.runs ?? []}
+              papers={evidenceQuery.data?.papers ?? []}
               latestJobStateByClaimId={latestJobStateByClaimId}
               onDirtyChange={setActiveDirty}
               onVerificationSettled={sectionsQuery.reload}

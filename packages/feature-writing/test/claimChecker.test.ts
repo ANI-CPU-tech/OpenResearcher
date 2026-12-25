@@ -18,7 +18,7 @@ import { eq } from 'drizzle-orm'
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3'
 import { describe, expect, it, vi } from 'vitest'
 import { buildClaimCheckPrompt, runClaimChecker } from '../src/checks/claimChecker'
-import { verifyAndPersistClaim } from '../src/checks/verifyClaim'
+import { runAsPassage, verifyAndPersistClaim } from '../src/checks/verifyClaim'
 import { wr_CheckResults, wr_Claims, wr_Sections } from '../src/db/schema'
 import { setup } from './setup'
 
@@ -237,6 +237,19 @@ describe('runClaimChecker', () => {
     expect(out2.output.result.detail).toContain('an')
   })
 
+  it('accepts a clear verdict written as a word', async () => {
+    const models = twoFamilyRegistry([
+      { ref: OA_REF, model: jsonModel(OA_REF, { supports: 'Yes', rationale: 'Passage says so.' }) },
+      { ref: AN_REF, model: jsonModel(AN_REF, { supports: true, rationale: 'Valid verdict.' }) },
+    ])
+    const outcome = await runClaimChecker({
+      claim: makeClaim(),
+      passages: [fixtures.passages[1]],
+      models,
+    })
+    expect(outcome.verdictStatus).toBe('supported')
+  })
+
   it('returns unsure on invalid structured output', async () => {
     const claim = makeClaim()
     const models = twoFamilyRegistry([
@@ -308,7 +321,7 @@ describe('runClaimChecker', () => {
       },
       {
         ref: AN_REF,
-        model: failingModel(AN_REF, new Error('Provider rate limit 429')),
+        model: failingModel(AN_REF, new Error('Provider error 500')),
       },
     ])
 
@@ -323,7 +336,7 @@ describe('runClaimChecker', () => {
     expect(outcome.output.verdicts).toEqual([
       { model: OA_REF, supports: true, rationale: 'Supported by passage 2.' },
     ])
-    expect(outcome.errors[0]).toContain('Provider rate limit 429')
+    expect(outcome.errors[0]).toContain('Provider error 500')
   })
 
   it('rethrows caller abort signal instead of converting cancellation to unsure', async () => {
@@ -527,29 +540,39 @@ describe('verifyAndPersistClaim', () => {
     expect(claimRow?.verdicts).toBeNull()
   })
 
-  it('does not run AI literature verification on run-only claims and returns unsure or failed', async () => {
+  it('checks a run-only claim against the run, with both models', async () => {
     const { project } = setup()
     const ports = createFakePorts()
-    const forAgentSpy = vi.fn(() => [])
-    const models: ModelRegistry = { forAgent: forAgentSpy }
+    const run = fixtures.runs[0]
 
+    // No checker models: the numbers still pass, but nobody read the wording.
+    const none: ModelRegistry = { forAgent: vi.fn(() => []) }
     const { claimId: okRunClaim } = seedSectionAndClaim(project.db, {
       text: 'Run achieved 28.9 BLEU.',
       passageIds: [],
-      runIds: [fixtures.runs[0].id],
+      runIds: [run.id],
     })
-    const res1 = await verifyAndPersistClaim(project.db, ports, okRunClaim, { models })
-    expect(forAgentSpy).not.toHaveBeenCalled()
+    const res1 = await verifyAndPersistClaim(project.db, ports, okRunClaim, { models: none })
     expect(res1.status).toBe('unsure')
 
+    // A made-up number fails before any model reads it.
     const { claimId: badRunClaim } = seedSectionAndClaim(project.db, {
       text: 'Run achieved 99.5 BLEU.',
       passageIds: [],
-      runIds: [fixtures.runs[0].id],
+      runIds: [run.id],
     })
-    const res2 = await verifyAndPersistClaim(project.db, ports, badRunClaim, { models })
-    expect(forAgentSpy).not.toHaveBeenCalled()
+    const res2 = await verifyAndPersistClaim(project.db, ports, badRunClaim, { models: none })
     expect(res2.status).toBe('failed')
+
+    // Both models read the run and agree.
+    const supports = { supports: true, rationale: 'The run reports it.' }
+    const models = twoFamilyRegistry([
+      { ref: OA_REF, model: jsonModel(OA_REF, supports) },
+      { ref: AN_REF, model: jsonModel(AN_REF, supports) },
+    ])
+    const res3 = await verifyAndPersistClaim(project.db, ports, okRunClaim, { models })
+    expect(res3.status).toBe('supported')
+    expect(runAsPassage(run).text).toContain('28.9')
   })
 
   it('updates existing rows idempotently on rerun and recovers after fixing claim', async () => {
